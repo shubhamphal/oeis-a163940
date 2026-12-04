@@ -1,0 +1,1052 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\textwidth}{6.1in}
+\setlength{\textheight}{8.6in}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\evensidemargin}{0.2in}
+\setlength{\topmargin}{0.0in}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\leandecl}[1]{\texttt{\detokenize{#1}}}
+
+\title[Bala's Conjectures and Euler--Gompertz Arithmetic for OEIS A163940]{Peter Bala's Conjectures, Two-Sided Touchard--Bell Interlacing, and Euler--Gompertz Arithmetic for the Meijer Triangle OEIS A163940}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 05A18, 11B73; Secondary 11B50, 26C10, 33B20}
+
+\keywords{Meijer triangle, Stirling numbers of the second kind, Touchard
+polynomials, Bell numbers, Gould numbers, set partitions, real-rooted
+polynomials, root interlacing, ultra-log-concavity, Euler--Gompertz constant,
+Touchard congruence, modular periodicity, OEIS A163940, OEIS A040027}
+
+\begin{document}
+
+\begin{abstract}
+Let $(T(n, k))_{0 \le k \le n}$ denote the integer triangle defined by the right-hand column ordinary generating functions $\sum_{r \ge 0} T(p - 1 + r, r) x^r = (1 - (p - 1) x)^{-2} \prod_{j=1}^{p-2} (1 - j x)^{-1}$ for $p \ge 2$ (with $\sum_{r \ge 0} T(r, r) x^r = 1$ for $p = 1$), introduced by Johannes W. Meijer in 2009 as sequence A163940 in the On-Line Encyclopedia of Integer Sequences in connection with Borel summation of Euler's alternating factorial series $\sum_{r \ge 1} (-1)^{r-1} r^m r!$ ($m \ge -1$), with row polynomials $R_n(x) = \sum_{k=0}^{n} T(n, k) x^k$ and row sums $g_n = R_n(1)$ given by the Gould numbers (sequence A040027). On July 23, 2013, Peter Bala conjectured that: (i) $T(n, k) = S(n, n - k) + (n - k) \sum_{j=0}^{k-1} (-1)^j S(n, n + 1 + j - k) j!$, where $S(n, m)$ denotes the Stirling numbers of the second kind; (ii) $R_n(x) = n x^{n-1} + \sum_{k=1}^{n-1} \binom{n}{k+1} x^{n-k-1} R_k(x)$ for all $n \ge 1$; and (iii) every polynomial $R_n(x)$ has only real zeros. We prove all three of Bala's conjectures unconditionally and develop an algebraic, combinatorial, analytic, and arithmetic theory of $T(n, k)$ and $R_n(x)$. Combinatorially, $T(n, k)$ enumerates the set partitions of $\{1, \ldots, n + 1\}$ into $n - k + 1$ blocks whose block of largest minimum element is a singleton, refining the partition interpretation of $g_n$. Analytically on the real line, we introduce the two-index Pascal pencil $P_{N, r}(y; s) = \sum_{j=0}^{r} \binom{r}{j} (A_{N - r + j}(y) + s B_{N - r + j}(y))$ for $s \ge 0$, where $A_m(y) = Q_{m-1}(y) = y^{m-1} R_{m-1}(1/y)$ for $m \ge 1$ ($A_0 = 0$) and $B_m(y) = \sum_{j=0}^{m} S(m, j) y^j$ is the Touchard polynomial; we prove that $P_{N, r}(y; s)$ has only simple nonpositive zeros (all strictly negative for $r = N$), yielding simple negative real zeros for $R_n(x)$ ($n \ge 1$), strict consecutive interlacing between $R_n$ and $R_{n+1}$, a two-sided Touchard--Bell interlacing sandwich $b^*_{n+1, i} < b^*_{n, i} < r_{n, i} < b^*_{n+1, i+1} < 0$ ($n \ge 2$, $0 \le i \le n - 2$) between the ordered zeros of $R_n$ and the reciprocal Touchard polynomials $B^*_n, B^*_{n+1}$, and strict Newton ultra-log-concavity, strict log-concavity, and unimodality of every row. For the Borel--Euler--Gompertz function $F(x) = \int_0^\infty x e^{-t} (1 + x t)^{-1} \, dt$ ($x > 0$), we prove $x R_n(x) - B^*_{n+1}(x) F(x) = -x^{n+2} \int_0^\infty e^{-t} B_{n+1}(-t) (1 + x t)^{-1} \, dt$, the iterated Euler-operator formula $(x \, d/dx)^{n+1} F(x) = (-1)^n (x R_n(x) - B^*_{n+1}(x) F(x)) x^{-(n+1)}$, and the Gould--Bell--Gompertz identity $g_n - B_{n+1} \delta = -\int_0^\infty e^{-t} B_{n+1}(-t) (1 + t)^{-1} \, dt$ for the Euler--Gompertz constant $\delta = F(1)$ (sequence A073003). Modulo any prime $p$, replacing $F(x)$ by $G_p(X) = \sum_{j=0}^{p-1} (-1)^j j! X^j$ yields $R_n(X) \equiv G_p(X) B^*_{n+1}(X) - \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! X^{n+p-m} \pmod{p}$, inhomogeneous and homogeneous order-$(2p - 1)$ Touchard congruences for $Q_n(Y)$, the prime-row factorial law $T(p, k) \equiv (-1)^k k! \pmod{p}$ ($1 \le k \le p - 2$), the decomposition $g_n \equiv \delta_p B_{n+1} - \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! \pmod{p}$ with $\delta_p = G_p(1)$, and an exact minimal-period dichotomy for $(g_n \bmod p)$: the minimal period collapses to $p - 1$ if and only if $p \mid \delta_p$ (the sequence A064384 primes $2, 5, 13, 37, \ldots$), and otherwise equals $(p - 1) L_B(p)$ where $L_B(p) \mid (p^p - 1)/(p - 1)$ is the minimal mod-$p$ period of the Bell numbers with $\gcd(p - 1, L_B(p)) = 1$. In particular, $g_{n + p^p - 1} \equiv g_n \pmod{p}$ for all primes $p$ and all $n \ge 0$, whereas $(p^p - 1)/(p - 1)$ is never a period of $(g_n \bmod p)$ for any odd prime $p$. All definitions, lemmas, and theorems are formalized and mechanically verified in Lean 4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The Meijer Triangle A163940 and Peter Bala's Conjectures}
+
+On August 13, 2009, Johannes W. Meijer introduced the integer triangle $(T(n, k))_{0 \le k \le n}$ as sequence A163940 in the On-Line Encyclopedia of Integer Sequences \cite{Mei09} (see \url{https://oeis.org/A163940}; AMS subject classifications 5, 11), with entry title ``Triangle related to the divergent series \texttt{1\string^m*1! - 2\string^m*2! + 3\string^m*3! - 4\string^m*4! + ...} for \texttt{m >= -1.}'' and motivated by Euler's divergent alternating factorial series
+\[
+  1^m \cdot 1! - 2^m \cdot 2! + 3^m \cdot 3! - 4^m \cdot 4! + \ldots \qquad (m \ge -1).
+\]
+Extending $T(n, k) = 0$ for $k > n$, Meijer prescribed the triangle uniquely through the ordinary generating functions of its right-hand columns (the subdiagonals $r \mapsto T(p - 1 + r, r)$ indexed by $p \ge 1$):
+\[
+  \sum_{r=0}^{\infty} T(r, r) X^r = 1 \qquad (p = 1),
+\]
+\[
+  \sum_{r=0}^{\infty} T(p - 1 + r, r) X^r = \frac{1}{(1 - (p - 1) X)^2 \prod_{j=1}^{p-2} (1 - j X)} \qquad (p \ge 2),
+\]
+in the formal power series ring $\mathbb{Z}[[X]]$. Because the ordinary generating function of the Stirling numbers of the second kind $S(n, m)$ along the fixed column $m = p - 1 \ge 1$ is $\sum_{s \ge 0} S(m + s, m) X^s = \prod_{j=1}^{m} (1 - j X)^{-1}$, multiplying by the extra linear factor $(1 - m X)^{-1}$ yields the immediate nonnegative convolution
+\[
+  T(n, k) = \sum_{r=0}^{k} (n - k)^r S(n - r, n - k) \qquad (0 \le k \le n),
+\]
+with boundary values $T(0, 0) = 1$, $T(n, 0) = 1$, $T(n, n) = 0$ and $T(n, n - 1) = n$ for $n \ge 1$, and strict positivity $T(n, k) \ge 1$ for all $0 \le k < n$. Let
+\[
+  R_n(x) = \sum_{k=0}^{n} T(n, k) x^k, \qquad Q_n(y) = \sum_{m=0}^{n} T(n, n - m) y^m = y^n R_n(1/y)
+\]
+denote the $n$-th row polynomial and reversed row polynomial of A163940, and write
+\[
+  B_n(y) = \sum_{m=0}^{n} S(n, m) y^m, \qquad B^*_n(x) = \sum_{k=0}^{n-1} S(n, n - k) x^k \quad (n \ge 1; \; B^*_0(x) = 0)
+\]
+for the $n$-th Touchard (exponential) polynomial and its reciprocal Stirling polynomial, so that $B_n = B_n(1)$ is the $n$-th Bell number (with $B_0 = 1$) and $B^*_{n+1}(x) = x^{n+1} B_{n+1}(1/x) = \sum_{r=1}^{n+1} S(n + 1, r) x^{n+1-r}$ is Meijer's companion Stirling polynomial $\mathrm{ST}_n(x)$ (cf. OEIS A106800). Meijer observed in \cite{Mei09} that the row sums
+\[
+  g_n = R_n(1) = \sum_{k=0}^{n} T(n, k)
+\]
+are the Gould numbers (OEIS A040027 \cite{Gou99}; \url{https://oeis.org/A040027}), while its fourth and fifth right-hand columns are OEIS A163941 and A163942 and its third and fourth left-hand columns are OEIS A163943 and A163944 (with polynomial numerators recorded in OEIS A163972), and that $R_n(x)$ governs the formal iteration of the Euler differential operator $\vartheta = x \, d/dx$ on Euler's Borel-summed series $F(x) = \int_0^\infty x e^{-t} (1 + x t)^{-1} \, dt = e^{1/x} E_1(1/x)$ (Hardy \cite{Har49}, Lagarias \cite{Lag13}). The first eight rows of $T(n, k)$, together with $g_n$ and $B_{n+1}$, are displayed in Table 1.
+
+\begin{table}[ht]
+\centering
+\caption{Rows $0 \le n \le 7$ of the Meijer triangle $T(n, k)$ (OEIS A163940), with row sums $g_n$ (Gould numbers, OEIS A040027) and shifted Bell numbers $B_{n+1}$.}\label{tab:rows}
+\small
+\begin{tabular}{@{}rlrr@{}}
+\toprule
+$n$ & $T(n, 0), T(n, 1), \ldots, T(n, n)$ & $g_n = R_n(1)$ & $B_{n+1}$ \\
+\midrule
+$0$ & $1$ & $1$ & $1$ \\
+$1$ & $1, 0$ & $1$ & $2$ \\
+$2$ & $1, 2, 0$ & $3$ & $5$ \\
+$3$ & $1, 5, 3, 0$ & $9$ & $15$ \\
+$4$ & $1, 9, 17, 4, 0$ & $31$ & $52$ \\
+$5$ & $1, 14, 52, 49, 5, 0$ & $121$ & $203$ \\
+$6$ & $1, 20, 121, 246, 129, 6, 0$ & $523$ & $877$ \\
+$7$ & $1, 27, 240, 834, 1039, 321, 7, 0$ & $2469$ & $4140$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On July 23, 2013, Peter Bala posted the following three-part conjecture in \cite{Mei09}:
+
+\begin{enumerate}
+\item \emph{Explicit alternating-factorial Stirling formula}: for all $0 \le k \le n$,
+\[
+  T(n, k) = S(n, n - k) + (n - k) \sum_{j=0}^{k-1} (-1)^j S(n, n + 1 + j - k) j!
+\]
+   (with the convention $S(n, m) = 0$ for $m > n$, under which the summands with $j \ge k$ vanish as well).
+\item \emph{Binomial recurrence for row polynomials}: for all $n \ge 1$,
+\[
+  R_n(x) = n x^{n-1} + \sum_{k=1}^{n-1} \binom{n}{k+1} x^{n-k-1} R_k(x).
+\]
+\item \emph{Real-rootedness}: for every $n \ge 0$, the row polynomial $R_n(x)$ has only real zeros.
+\end{enumerate}
+
+Note that setting $x = 1$ in part (2) recovers the classical binomial recurrence $g_n = \sum_{k=0}^{n-1} \binom{n}{k+1} g_k$ ($n \ge 1$, since $g_0 = R_0(1) = 1$) of Gould \cite{Gou99} and Gould and Quaintance \cite{GQ07}. The purpose of this paper is to prove all three of Bala's conjectures unconditionally and to establish the deeper combinatorial, root-geometric, Borel--Euler--Gompertz, and mod-$p$ arithmetic structures underlying the Meijer triangle A163940 and its Gould row sums A040027.
+
+\subsection{Relation to Prior Work}
+
+Before stating our main theorems, we delineate precisely how the objects and identities in this paper relate to the existing literature across combinatorics, $p$-adic summation, real-rootedness, and modular arithmetic of Bell-type sequences.
+
+\begin{enumerate}
+\item \emph{$p$-Adic alternating factorial series.} Dragovich and Misic \cite[Theorem 1, eqs. (3.4), (3.5), (3.8)--(3.10), and (3.14)--(3.18a)]{DM14} (surveyed further in Dragovich, Khrennikov, and Misic \cite{DKM17} and Dragovich \cite[eqs. (3.12)--(3.17)]{Dra18}, building on the $p$-adic study of $\sum_{n \ge 1} n^k n!$ by Murty and Sumner \cite{MS04}) investigated the polynomials $U_k(x), V_k(x)$ and finite-truncation remainders $A_{k-1}(N; x)$ arising in the identity $\sum_{r=0}^{N-1} r! \bigl(r^k x^k + U_k(x)\bigr) x^r = V_k(x) + N! x^N A_{k-1}(N; x)$ \cite[eq. (3.4)]{DM14}, with $U_k(x) = x A_{k-1}(1; x) - A_{k-1}(0; x)$ and $V_k(x) = -A_{k-1}(0; x)$ \cite[eq. (3.5)]{DM14}. Comparing their differential recurrence with Meijer's recurrence (Theorem 1.1(c) below) yields the dictionary $-V_n(-x) = A_{n-1}(0; -x) = R_n(x)$ and $-U_n(-x) = B^*_{n+1}(x)$ for $n \ge 1$ (with explicit low-order polynomials listed for $k = 1, \ldots, 6$ in \cite[eqs. (3.14)--(3.18a)]{DM14}). Under this translation, Dragovich and Misic established the inverse binomial recurrence $\sum_{\ell=1}^{k+1} \binom{k + 1}{\ell} x^{k - \ell + 1} V_\ell(x) = V_k(x)$ \cite[eq. (3.9)]{DM14} (which we formalize with proper attribution in Proposition 2.6 below, and whose binomial inversion is equivalent to Bala's forward recurrence (2), with the specialized Gould recurrence at $x = -1$ recorded in \cite[eq. (3.32)]{DKM17}), and their finite partial-sum identity \cite[eq. (3.4)]{DM14} at $N = p$ provides an unreduced algebraic precursor to the polynomial congruence in Theorem 1.5(a). However, \cite{Dra18,DKM17,DM14} never linked $V_n(-x)$ to Meijer's column generating functions in A163940, did not derive Bala's explicit formula (1) or the shifted Stirling sum $T(n, k) = \sum_{j=0}^{k} (-1)^j j! S(n + 1, n + 1 + j - k)$, did not consider the real-rootedness (3), interlacing, Touchard--Bell sandwich, log-concavity, or partition combinatorics of $R_n(x)$, and did not establish the mod-$p$ Touchard congruences, prime-row factorial law, or Gould minimal-period dichotomy of Theorem 1.5.
+
+\item \emph{Gould numbers, Euler--Gompertz ratios, and singleton-block set partitions.} Gould and Quaintance \cite[eqs. (7.3) and (8.5)]{GQ07} studied the recurrence $g_n = \sum_{k=0}^{n-1} \binom{n}{k+1} g_k$, proved that $\sum_{n \ge 0} g_{n-1} z^n / n! = e^{e^z - 1} \int_0^z e^{1 - e^t} \, dt$ (with the convention $g_{-1} = 0$), and conjectured that $\lim_{n \to \infty} g_{n-1} / B_n$ equals $\delta = \int_0^\infty e^{-t} (1 + t)^{-1} \, dt = 0.5963473623\ldots$ (the Euler--Gompertz constant, OEIS A073003; Lagarias \cite{Lag13}); Asakly, Blecher, Brennan, Knopfmacher, Mansour, and Wagner \cite{ABB14} proved this conjecture, established the set-partition asymptotics of $g_n$, and counted partitions whose last block in canonical minimum-element order is a singleton, while Baril and Ramirez \cite{BR26} recently related A040027 to flattened and increasing permutation statistics without treating the refined two-variable triangle A163940. In the entry A040027 \cite{Gou99}, Peter Bala (December 17, 2014) recorded the singleton-last-block set-partition interpretation of $g_n$ and the double Stirling sum $g_n = \sum_{k=0}^{n} \sum_{j=k}^{n} S(j, k) k^{n-j}$, Don Knuth (January 29, 2018) noted further combinatorial features, and Velin Yanev (August 31, 2021) recorded the single-sum formula $g_n = \sum_{k=0}^{n} \mathrm{A058006}(k)\, S(n + 1, k + 1)$, where $\mathrm{A058006}(k) = \sum_{j=0}^{k} (-1)^j j!$ denotes the alternating factorial partial sums; we note that summing our two-variable shifted Stirling identity (Theorem 1.1(b)) over $0 \le k \le n$ immediately recovers Yanev's one-dimensional identity, which we do not claim as new in itself. Two recent preprints, Matsusaka, Miyazaki, and Yara \cite{MMY26} and Powers \cite{Pow26}, study finite Dobinski analogues and the Diophantine approximation errors $g_n - B_{n+1} \delta$ at $x = 1$, again without treating the two-variable Meijer triangle A163940, Bala's conjectures (1)--(3), or the mod-$p$ theory of $R_n(X)$ and $g_n$.
+
+\item \emph{Real-rootedness of Stirling and partition polynomials.} Harper \cite{Har67} proved that the Touchard polynomials $B_n(y)$ have only simple nonpositive real zeros (giving normal asymptotics of $S(n, m)$); Liu and Wang \cite{LW07} developed general Sturm-sequence criteria for polynomial triangles obeying two-term differential-difference recurrences; and Bona and Mezo \cite{BM16} proved real-rootedness for polynomials counting set partitions without singleton blocks via a triangular Pascal array. By contrast, our differential recurrence $Q_{n+1}(y) = y Q_n'(y) + B_{n+1}(y)$ is \emph{inhomogeneous} (driven by the external source $B_{n+1}(y)$ rather than a homogeneous operator on $Q_n$ alone), so standard homogeneous Liu--Wang recurrences do not apply directly. Our Pascal pencil $P_{N, r}(y; s)$ overcomes this obstruction and lets $s \downarrow 0$ connect the zeros of $Q_n$ to those of $B_{n+1}$ to obtain the sharp two-sided Touchard--Bell interlacing sandwich $b^*_{n+1, i} < b^*_{n, i} < r_{n, i} < b^*_{n+1, i+1} < 0$, which requires pairing the Pascal-pencil limit with a logarithmic-derivative Rolle--Laguerre sign argument on the operator $\mathcal{L} f = y f' + (y + 1) f$.
+
+\item \emph{Touchard's congruence, Bell periods, and alternating-factorial primes.} For the Bell numbers, Touchard \cite{Tou33} proved $B_{n+p} \equiv B_n + B_{n+1} \pmod{p}$ for every prime $p$; Hall \cite{Hal34} announced and Williams \cite{Wil45} proved in full that the minimal mod-$p$ period $L_B(p)$ of $(B_n \bmod p)$ divides $N_p = (p^p - 1)/(p - 1)$ (via Artin--Schreier splitting of $T^p - T - 1$ over $\mathbb{F}_{p^p}$); and Barsky and Benzaghou \cite{BB04} linked the $p$-adic Bell numbers to Kurepa's left factorial and alternating factorial sums. Independently, Kevin Buzzard (September 28, 2001) introduced OEIS A064384 \cite{Buz01} (\url{https://oeis.org/A064384}), the sequence of primes $p$ dividing the alternating factorial sum $\delta_p = \sum_{j=0}^{p-1} (-1)^j j!$ (studied by Sondow and Schalm \cite{SS10}, with known terms $2, 5, 13, 37, 463$ and no further terms below $1.5 \times 10^8$ by computations of Michael Mossinghoff). Theorem 1.5 unifies these threads: the A064384 primes are \emph{precisely} the primes at which the Bell component of $(g_n \bmod p)$ vanishes and the minimal period collapses from $(p - 1) L_B(p)$ down to $p - 1$, while a Vandermonde invertibility argument on $\mathbb{F}_p^\times$ ensures that the tail $c_p(n) = \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)!$ always has exact minimal period $p - 1$ and never cancels the Bell component.
+\end{enumerate}
+
+\subsection{Statement of Main Theorems}
+
+\begin{theorem}[Uniqueness, singleton-last-block partitions, and Bala's Conjectures (i) and (ii)]
+There exists a unique triangle $T : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ vanishing for $k > n$ and satisfying Meijer's column generating-function equations in $\mathbb{Z}[[X]]$ for all $p \ge 1$. It enjoys the following properties:
+
+\textup{(a)} (Singleton-last-block set partitions.) Call a set partition $\Pi$ of $\{1, \ldots, n + 1\}$ a singleton-last-block partition if there exists a block $B \in \Pi$ with $|B| = 1$ whose unique element $b$ satisfies $\min C \le b$ for every $C \in \Pi$. For every $0 \le k \le n$, the number of singleton-last-block partitions of $\{1, \ldots, n + 1\}$ into exactly $n - k + 1$ blocks equals $T(n, k)$, and summing over $k$ shows that the total number of singleton-last-block partitions of $\{1, \ldots, n + 1\}$ equals $g_n$.
+
+\textup{(b)} (Bala's Conjecture (i) and shifted Stirling representation.) For all $0 \le k \le n$,
+\[
+  T(n, k) = S(n, n - k) + (n - k) \sum_{j=0}^{k-1} (-1)^j S(n, n + 1 + j - k) j! = \sum_{j=0}^{k} (-1)^j j! S(n + 1, n + 1 + j - k).
+\]
+
+\textup{(c)} (Differential recurrences.) For every $n \ge 0$, in $\mathbb{Z}[Y]$ and $\mathbb{Z}[X]$ respectively,
+\[
+  Q_{n+1}(Y) = Y Q_n'(Y) + B_{n+1}(Y), \qquad R_{n+1}(X) = n X R_n(X) - X^2 R_n'(X) + B^*_{n+1}(X).
+\]
+
+\textup{(d)} (Bala's Conjecture (ii) and Gould recurrence.) For every $n \ge 1$,
+\[
+  R_n(X) = n X^{n-1} + \sum_{k=1}^{n-1} \binom{n}{k+1} X^{n-k-1} R_k(X), \qquad g_n = \sum_{k=0}^{n-1} \binom{n}{k+1} g_k.
+\]
+
+\end{theorem}
+\begin{theorem}[Pascal pencil, Bala's Conjecture (iii), and strict consecutive interlacing]
+For $s \in \mathbb{R}$ and integers $N \ge 1$ and $0 \le r \le N$, define the Pascal-pencil polynomial
+\[
+  P_{N, r}(y; s) = \sum_{j=0}^{r} \binom{r}{j} \bigl(A_{N - r + j}(y) + s B_{N - r + j}(y)\bigr) \in \mathbb{R}[y],
+\]
+where $A_0(y) = 0$ and $A_m(y) = Q_{m-1}(y)$ for $m \ge 1$.
+
+\textup{(a)} For every $s \ge 0$, $N \ge 1$, and $0 \le r \le N$, the polynomial $P_{N, r}(y; s)$ splits completely over $\mathbb{R}$, is separable, and has all its zeros in $(-\infty, 0]$; when $r = N$, all its zeros lie strictly in $(-\infty, 0)$.
+
+\textup{(b)} (Bala's Conjecture (iii) and simple negative zeros.) For every $n \ge 0$, every complex root $z \in \mathbb{C}$ of $R_n(z) = 0$ is real. More precisely, $R_0(x) = 1$, $R_1(x) = 1$, and for every $n \ge 1$, the polynomial $R_n(x)$ has degree $n - 1$, positive leading coefficient $T(n, n - 1) = n$, and $n - 1$ simple strictly negative real zeros $r_{n, 0} < r_{n, 1} < \ldots < r_{n, n-2} < 0$.
+
+\textup{(c)} (Strict consecutive interlacing.) For every $n \ge 2$, the zeros of $R_n(x)$ and $R_{n+1}(x)$ satisfy
+\[
+  r_{n+1, i} < r_{n, i} < r_{n+1, i+1} < 0 \qquad (0 \le i \le n - 2).
+\]
+
+\end{theorem}
+\begin{theorem}[Two-sided Touchard--Bell interlacing sandwich and Newton ultra-log-concavity]
+
+\textup{(a)} For every $n \ge 1$, the reciprocal Touchard polynomial $B^*_n(x) = \sum_{k=0}^{n-1} S(n, n - k) x^k$ has degree $n - 1$, leading coefficient $S(n, 1) = 1$, and $n - 1$ simple strictly negative real zeros $b^*_{n, 0} < b^*_{n, 1} < \ldots < b^*_{n, n-2} < 0$. For every $n \ge 2$, the zeros of $R_n$, $B^*_n$, and $B^*_{n+1}$ obey the simultaneous strict sandwich
+\[
+  b^*_{n+1, i} < b^*_{n, i} < r_{n, i} < b^*_{n+1, i+1} < 0 \qquad (0 \le i \le n - 2).
+\]
+
+\textup{(b)} (Strict Newton ultra-log-concavity, strict log-concavity, and unimodality.) For all integers $n, k$ with $1 \le k$ and $k + 1 < n$,
+\[
+  T(n, k - 1) T(n, k + 1) \binom{n - 1}{k}^2 < T(n, k)^2 \binom{n - 1}{k - 1} \binom{n - 1}{k + 1}
+\]
+and consequently $T(n, k - 1) T(n, k + 1) < T(n, k)^2$. Hence for every $n \ge 1$, the row $(T(n, 0), T(n, 1), \ldots, T(n, n))$ is unimodal with a peak index $m < n$.
+
+\end{theorem}
+\begin{theorem}[Laguerre--Cauchy and Meijer Borel--Euler--Gompertz representations]
+Define the Borel--Euler--Gompertz function $F(x) = \int_0^\infty x e^{-t} (1 + x t)^{-1} \, dt$ for $x > 0$, the Euler--Gompertz constant $\delta = F(1) = \int_0^\infty e^{-t} (1 + t)^{-1} \, dt$, and the iterated Euler operator $\vartheta^0 f = f$, $\vartheta^{m+1} f(x) = x (\vartheta^m f)'(x)$.
+
+\textup{(a)} For every $n \ge 0$ and every $y \in \mathbb{R}$,
+\[
+  Q_n(y) = \int_0^\infty e^{-t} \frac{B_{n+1}(y) - B_{n+1}(-t)}{y + t} \, dt.
+\]
+
+\textup{(b)} For every $n \ge 0$ and every $x > 0$,
+\[
+  x R_n(x) - B^*_{n+1}(x) F(x) = -x^{n+2} \int_0^\infty \frac{e^{-t} B_{n+1}(-t)}{1 + x t} \, dt,
+\]
+\[
+  \vartheta^{n+1} F(x) = (-1)^n \frac{x R_n(x) - B^*_{n+1}(x) F(x)}{x^{n+1}}.
+\]
+
+\textup{(c)} Setting $x = 1$, for every $n \ge 0$,
+\[
+  g_n - B_{n+1} \delta = -\int_0^\infty \frac{e^{-t} B_{n+1}(-t)}{1 + t} \, dt.
+\]
+
+\end{theorem}
+\begin{theorem}[Mod-$p$ Euler--Gompertz polynomials, Touchard congruences, and Gould minimal-period dichotomy]
+Let $p$ be a prime. Define the truncated Euler--Gompertz polynomial $G_p(X) = \sum_{j=0}^{p-1} (-1)^j j! X^j \in \mathbb{Z}[X]$, the alternating factorial sum $\delta_p = G_p(1) = \sum_{j=0}^{p-1} (-1)^j j! \in \mathbb{Z}$, and the Fermat-periodic tail $c_p(n) = \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! \in \mathbb{Z}$.
+
+\textup{(a)} (Mod-$p$ Euler--Gompertz identity.) For every $n \ge 0$, in $(\mathbb{Z}/p\mathbb{Z})[X]$,
+\[
+  R_n(X) \equiv G_p(X) B^*_{n+1}(X) - \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! X^{n + p - m} \pmod{p}.
+\]
+
+\textup{(b)} (Inhomogeneous and homogeneous Touchard congruences and prime-row factorial law.) For every $n \ge 0$, in $(\mathbb{Z}/p\mathbb{Z})[Y]$,
+\[
+  Q_{n+p}(Y) \equiv Q_{n+1}(Y) + Y^p Q_n(Y) + \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! Y^m \pmod{p},
+\]
+\[
+  Q_{n+2p-1}(Y) - 2 Q_{n+p}(Y) - Y^p Q_{n+p-1}(Y) + Q_{n+1}(Y) + Y^p Q_n(Y) \equiv 0 \pmod{p}.
+\]
+Moreover, row $p$ satisfies $T(p, 0) = 1$, $T(p, p) = 0$, $p \mid T(p, p - 1)$, and $T(p, k) \equiv (-1)^k k! \pmod{p}$ for all $1 \le k \le p - 2$.
+
+\textup{(c)} (Gould mod-$p$ decomposition and exact minimal-period collapse dichotomy.) For every $n \ge 0$, $g_n \equiv \delta_p B_{n+1} - c_p(n) \pmod{p}$. Call an integer $L \ge 1$ the minimal mod-$p$ period of a sequence $(a_n)_{n \ge 0}$ if $a_{n+L} \equiv a_n \pmod{p}$ for all $n \ge 0$ and $L$ divides every such positive period, and denote it by $\mathrm{per}_p(a)$. Then:
+
+\begin{itemize}
+\item If $p \mid \delta_p$ (i.e., $p$ belongs to OEIS A064384), then $\mathrm{per}_p(g) = p - 1$.
+\item If $p \nmid \delta_p$, then the Bell sequence $(B_n)_{n \ge 0}$ has a minimal mod-$p$ period $L_B(p)$ satisfying $L_B(p) \mid (p^p - 1)/(p - 1)$ and $\gcd(p - 1, L_B(p)) = 1$, and $\mathrm{per}_p(g) = (p - 1) L_B(p)$.
+\end{itemize}
+
+\textup{(d)} (Universal pure $(p^p - 1)$-periodicity, non-Bell-periodicity, and explicit prime evaluations.) For every prime $p$ and every $n \ge 0$, $g_{n + p^p - 1} \equiv g_n \pmod{p}$. For every odd prime $p$, the Bell period $(p^p - 1)/(p - 1)$ is not a mod-$p$ period of $(g_n)_{n \ge 0}$. Explicitly, $\mathrm{per}_2(g) = 1$, $\mathrm{per}_3(g) = 26$, $\mathrm{per}_5(g) = 4$, $\mathrm{per}_{13}(g) = 12$, and $\mathrm{per}_{37}(g) = 36$.
+
+\end{theorem}
+
+\section{Column Generating Functions, Singleton-Last-Block Partitions, and Bala's Conjectures (i) and (ii)}
+
+\subsection{Existence, Uniqueness, and Diagonal Recurrence}
+
+For each integer $p \ge 1$, set
+\[
+  D_p(X) = \begin{cases} 1 & \text{if } p = 1, \\ (1 - (p - 1) X)^2 \prod_{j=1}^{p-2} (1 - j X) & \text{if } p \ge 2, \end{cases}
+\]
+in $\mathbb{Z}[[X]]$. Because $D_p(0) = 1$, the series $D_p(X)$ is a unit in $\mathbb{Z}[[X]]$. It is convenient to index the triangle by the complementary block parameter $m = n - k$ (corresponding to $p = m + 1$): define $\widetilde{T} : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ recursively on $n$ by
+\[
+  \widetilde{T}(0, 0) = 1, \qquad \widetilde{T}(0, m + 1) = 0, \qquad \widetilde{T}(n + 1, 0) = 0,
+\]
+\[
+  \widetilde{T}(n + 1, m + 1) = (m + 1) \widetilde{T}(n, m + 1) + S(n + 1, m + 1) \qquad (n, m \ge 0),
+\]
+and set $T(n, k) = \widetilde{T}(n, n - k)$ for $0 \le k \le n$ and $T(n, k) = 0$ for $k > n$. Here $S(n, m)$ obeys the standard Stirling recurrence $S(0, 0) = 1$, $S(0, m + 1) = S(n + 1, 0) = 0$, and $S(n + 1, m + 1) = S(n, m) + (m + 1) S(n, m + 1)$, with $S(n, m) = 0$ for $m > n$ and $S(n, n) = 1$.
+
+\begin{proposition}[Existence, uniqueness, and Stirling convolution]
+The triangle $T$ is the unique map $\mathbb{N} \times \mathbb{N} \to \mathbb{N}$ vanishing for $k > n$ such that $\bigl(\sum_{r \ge 0} T(p - 1 + r, r) X^r\bigr) D_p(X) = 1$ in $\mathbb{Z}[[X]]$ for every $p \ge 1$. Moreover, for all $0 \le k \le n$,
+\[
+  \widetilde{T}(n, m) = \sum_{r=0}^{n - m} m^r S(n - r, m) \quad (m = n - k), \qquad T(n, k) = \sum_{r=0}^{k} (n - k)^r S(n - r, n - k),
+\]
+with $T(n, 0) = 1$ ($n \ge 0$), $T(n, n) = 0$ and $T(n, n - 1) = n$ ($n \ge 1$), and $T(n, k) \ge 1$ for $0 \le k < n$.
+
+\end{proposition}
+\begin{proof}
+First write $E_m(X) = \prod_{j=1}^{m} (1 - j X)$ for $m \ge 0$, so that $E_{m+1}(X) = E_m(X) (1 - (m + 1) X)$ and $D_{m+1}(X) = E_m(X) (1 - m X)$ for all $m \ge 1$. Consider the Stirling column series $H_m(X) = \sum_{r \ge 0} S(m + r, m) X^r$. We have $H_0(X) = 1 = E_0(X)^{-1}$, and for $m \ge 0$ the Stirling recurrence gives
+\[
+\begin{aligned}
+  H_{m+1}(X) (1 - (m + 1) X)
+    &= S(m + 1, m + 1) \\
+    &\qquad + \sum_{r=1}^{\infty} \bigl(S(m + 1 + r, m + 1) - (m + 1) S(m + r, m + 1)\bigr) X^r \\
+    &= \sum_{r=0}^{\infty} S(m + r, m) X^r = H_m(X),
+\end{aligned}
+\]
+since $S(m + 1, m + 1) = 1 = S(m, m)$. Inducting on $m$ yields $H_m(X) E_m(X) = 1$ for every $m \ge 0$.
+
+Now consider the column series $C_p(X) = \sum_{r \ge 0} T(p - 1 + r, r) X^r = \sum_{r \ge 0} \widetilde{T}(p - 1 + r, p - 1) X^r$. For $p = 1$, $\widetilde{T}(0, 0) = 1$ and $\widetilde{T}(r, 0) = 0$ for $r \ge 1$, so $C_1(X) D_1(X) = 1 \cdot 1 = 1$. For $p = m + 1 \ge 2$ (so $m \ge 1$), we have $\widetilde{T}(m, m) = m \widetilde{T}(m - 1, m) + S(m, m) = 1$ (since $\widetilde{T}(n, m) = 0$ for $n < m$ by immediate induction) and $\widetilde{T}(m + r, m) - m \widetilde{T}(m + r - 1, m) = S(m + r, m)$ for all $r \ge 1$, so
+\[
+  C_{m+1}(X) (1 - m X) = \sum_{r=0}^{\infty} S(m + r, m) X^r = H_m(X).
+\]
+Multiplying by $E_m(X)$ gives $C_{m+1}(X) D_{m+1}(X) = H_m(X) E_m(X) = 1$. Conversely, if $T'$ is any triangle vanishing for $k > n$ whose column series $C'_p(X)$ satisfy $C'_p(X) D_p(X) = 1$, then in the commutative ring $\mathbb{Z}[[X]]$ we have $C'_p(X) = C'_p(X) (C_p(X) D_p(X)) = (C'_p(X) D_p(X)) C_p(X) = C_p(X)$ for every $p \ge 1$; equating $[X^k]$ for $p = n - k + 1 \ge 1$ gives $T'(n, k) = T(n, k)$ for all $0 \le k \le n$, and both vanish for $k > n$.
+
+Finally, iterating $\widetilde{T}(m + s, m) = m \widetilde{T}(m + s - 1, m) + S(m + s, m)$ on $s = k \ge 0$ yields the convolution formula. At $k = 0$ it gives $T(n, 0) = S(n, n) = 1$; at $k = n \ge 1$ we have $T(n, n) = \widetilde{T}(n, 0) = 0$; at $k = n - 1$ ($m = 1$, $n \ge 1$) it gives $T(n, n - 1) = \sum_{r=0}^{n-1} S(n - r, 1) = \sum_{r=0}^{n-1} 1 = n$; and for $0 \le k < n$ the $r = 0$ summand is $S(n, n - k) \ge 1$ while all remaining summands are nonnegative.
+\end{proof}
+
+\subsection{Bijection with Singleton-Last-Block Set Partitions}
+
+Let $\mathcal{P}(n + 1, m + 1)$ denote the set of partitions of $[n + 1] = \{1, 2, \ldots, n + 1\}$ into $m + 1$ nonempty pairwise disjoint blocks, and let $\mathcal{P}_{\mathrm{slb}}(n + 1, m + 1) \subseteq \mathcal{P}(n + 1, m + 1)$ consist of those partitions $\Pi$ having a singleton block $B = \{b\} \in \Pi$ such that $\min C \le b$ for every $C \in \Pi$ (equivalently, when the blocks of $\Pi$ are ordered by increasing minimum element $\min C_1 < \min C_2 < \ldots < \min C_{m+1}$, the last block $C_{m+1}$ has cardinality $1$). Note that such a block $B$, when it exists, is unique because distinct blocks are disjoint and therefore have distinct minima.
+
+\begin{proposition}[Proof of Theorem 1.1(a)]
+For all $n, m \ge 0$, $|\mathcal{P}_{\mathrm{slb}}(n + 1, m + 1)| = \widetilde{T}(n, m)$. Equivalently, for all $0 \le k \le n$, $|\mathcal{P}_{\mathrm{slb}}(n + 1, n - k + 1)| = T(n, k)$, and $\sum_{r=1}^{n+1} |\mathcal{P}_{\mathrm{slb}}(n + 1, r)| = g_n$.
+
+\end{proposition}
+\begin{proof}
+We prove $|\mathcal{P}_{\mathrm{slb}}(n + 1, m + 1)| = \widetilde{T}(n, m)$ by induction on $n$. For $n = 0$, $[1] = \{1\}$ admits a single partition $\{\{1\}\}$, which belongs to $\mathcal{P}_{\mathrm{slb}}(1, 1)$ (its sole block $\{1\}$ is a singleton) and leaves $\mathcal{P}_{\mathrm{slb}}(1, m + 2) = \emptyset$; this matches $\widetilde{T}(0, 0) = 1$ and $\widetilde{T}(0, m + 1) = 0$ for $m \ge 1$.
+
+Now let $n \ge 0$ and consider $\mathcal{P}_{\mathrm{slb}}(n + 2, m + 1)$. For $m = 0$, the unique $1$-block partition $\{[n + 2]\}$ has block size $n + 2 \ge 2$, so $|\mathcal{P}_{\mathrm{slb}}(n + 2, 1)| = 0 = \widetilde{T}(n + 1, 0)$. Suppose $m \ge 1$, and split $\mathcal{P}_{\mathrm{slb}}(n + 2, m + 1) = \mathcal{A} \sqcup \mathcal{B}$ according to whether $\{n + 2\} \in \Pi$:
+
+\begin{itemize}
+\item \emph{Case 1: $\{n + 2\} \in \Pi$ ($\Pi \in \mathcal{A}$).} Because $n + 2$ is strictly larger than every element of $[n + 1]$, removing the block $\{n + 2\}$ yields a partition $\Pi' = \Pi \setminus \{\{n + 2\}\} \in \mathcal{P}(n + 1, m)$; conversely, adjoining $\{n + 2\}$ to \emph{any} $\Pi' \in \mathcal{P}(n + 1, m)$ produces a partition $\Pi \in \mathcal{A}$, because every $C \in \Pi'$ contains an element $c \le n + 1 < n + 2$, making $\{n + 2\}$ automatically the singleton block of largest minimum. This map is a bijection $\mathcal{A} \leftrightarrow \mathcal{P}(n + 1, m)$, so $|\mathcal{A}| = S(n + 1, m)$.
+\item \emph{Case 2: $\{n + 2\} \notin \Pi$ ($\Pi \in \mathcal{B}$).} Then the unique block $C_* \in \Pi$ containing $n + 2$ has $|C_*| \ge 2$, so $C'_* = C_* \setminus \{n + 2\}$ is nonempty and $\min C'_* = \min C_*$ (as $n + 2$ exceeds all elements of $C'_*$). Replacing $C_*$ by $C'_*$ yields a partition $\Pi' \in \mathcal{P}(n + 1, m + 1)$ with the exact same multiset of block minima as $\Pi$. Moreover, if $B = \{b\} \in \Pi$ is the singleton last block of $\Pi$, then $B \ne C_*$ (since $|B| = 1 < |C_*|$), so $B \in \Pi'$ remains a singleton block whose element $b$ dominates every block minimum of $\Pi'$; thus $\Pi' \in \mathcal{P}_{\mathrm{slb}}(n + 1, m + 1)$, and $C'_* \in \Pi' \setminus \{B\}$. Conversely, given any $\Pi' \in \mathcal{P}_{\mathrm{slb}}(n + 1, m + 1)$ (with unique singleton last block $B = \{b\}$) and any one of the $m$ remaining blocks $D \in \Pi' \setminus \{B\}$, replacing $D$ by $D \cup \{n + 2\}$ preserves $\min(D \cup \{n + 2\}) = \min D < b$ (as $D$ has a strictly smaller minimum than $b < n + 2$), preserves $B = \{b\}$ as the singleton block of largest minimum, and satisfies $|D \cup \{n + 2\}| \ge 2$ so $\{n + 2\} \notin \Pi$. These two maps are mutually inverse bijections between $\mathcal{B}$ and $\{(\Pi', D) : \Pi' \in \mathcal{P}_{\mathrm{slb}}(n + 1, m + 1), \, D \in \Pi' \setminus \{B(\Pi')\}\}$. Since each fiber over $\Pi'$ has cardinality $(m + 1) - 1 = m$, we obtain $|\mathcal{B}| = m |\mathcal{P}_{\mathrm{slb}}(n + 1, m + 1)| = m \widetilde{T}(n, m)$ by the induction hypothesis.
+\end{itemize}
+
+Since $\mathcal{A}$ and $\mathcal{B}$ are disjoint and exhaust $\mathcal{P}_{\mathrm{slb}}(n + 2, m + 1)$, we obtain
+\[
+  |\mathcal{P}_{\mathrm{slb}}(n + 2, m + 1)| = |\mathcal{A}| + |\mathcal{B}| = S(n + 1, m) + m \widetilde{T}(n, m) = \widetilde{T}(n + 1, m),
+\]
+matching the defining recurrence of $\widetilde{T}(n + 1, m)$ for every $m \ge 1$ and completing the induction on $n$. (For instance, at $n = 3$ and $m = 2$, $\mathcal{P}_{\mathrm{slb}}(4, 3)$ excludes from the $S(4, 3) = 6$ partitions of $\{1, 2, 3, 4\}$ into three blocks only $\{\{1\}, \{2\}, \{3, 4\}\}$, leaving $\widetilde{T}(3, 2) = 2 \cdot 1 + 3 = 5 = T(3, 1)$ partitions.)
+
+Setting $m = n - k$ ($0 \le k \le n$) gives $|\mathcal{P}_{\mathrm{slb}}(n + 1, n - k + 1)| = T(n, k)$. Finally, every partition $\Pi$ of $[n + 1]$ has $1 \le |\Pi| \le n + 1$, so partitioning all singleton-last-block partitions of $[n + 1]$ by $|\Pi| = n - k + 1$ for $0 \le k \le n$ yields $\sum_{k=0}^{n} T(n, k) = g_n$.
+\end{proof}
+
+\subsection{Proof of Bala's Conjecture (i) and the Shifted Stirling Identity}
+
+\begin{proposition}[Proof of Theorem 1.1(b)]
+For all integers $0 \le k \le n$, writing $m = n - k$,
+\[
+  T(n, k) = S(n, m) + m \sum_{j=0}^{k-1} (-1)^j S(n, m + 1 + j) j! = \sum_{j=0}^{k} (-1)^j j! S(n + 1, m + 1 + j).
+\]
+
+\end{proposition}
+\begin{proof}
+First observe that the two right-hand sides are identically equal. Using $S(n + 1, m + 1 + j) = S(n, m + j) + (m + 1 + j) S(n, m + 1 + j)$, we split
+\[
+\begin{aligned}
+\sum_{j=0}^{k} (-1)^j j! S(n + 1, m + 1 + j)
+  &= \sum_{j=0}^{k} (-1)^j j! S(n, m + j) + \sum_{j=0}^{k} (-1)^j j! (j + 1) S(n, m + 1 + j) \\
+  &\quad + m \sum_{j=0}^{k} (-1)^j j! S(n, m + 1 + j).
+\end{aligned}
+\]
+Re-indexing the first sum as $S(n, m) + \sum_{j=0}^{k-1} (-1)^{j+1} (j + 1)! S(n, m + 1 + j)$ cancels the first $k$ terms of the second sum $\sum_{j=0}^{k} (-1)^j (j + 1)! S(n, m + 1 + j)$, while the $j = k$ term of both the second and third sums vanishes because $m + 1 + k = n + 1 > n$ forces $S(n, n + 1) = 0$. This leaves $S(n, m) + m \sum_{j=0}^{k-1} (-1)^j j! S(n, m + 1 + j)$.
+
+It therefore suffices to verify that $W(n, m) = \sum_{j=0}^{n-m} (-1)^j j! S(n + 1, m + 1 + j)$ satisfies the same defining recurrence as $\widetilde{T}(n, m)$ on $0 \le m \le n$ (extending $W(n, m) = 0$ for $m > n$). At $n = 0, m = 0$, $W(0, 0) = S(1, 1) = 1 = \widetilde{T}(0, 0)$. At $m = 0$ and $n \ge 1$, the identity already proved reduces $W(n, 0)$ to $S(n, 0) + 0 = 0 = \widetilde{T}(n, 0)$. For $m \ge 1$ and $m \le n + 1$, the same reduction (with $n$ replaced by $n + 1$ and $k = n + 1 - m$) gives
+\[
+  W(n + 1, m) = S(n + 1, m) + m \sum_{j=0}^{n - m} (-1)^j j! S(n + 1, m + 1 + j) = S(n + 1, m) + m W(n, m)
+\]
+(when $m = n + 1$, the empty sum is $0 = W(n, n + 1)$). By induction on $n$, $W(n, m) = \widetilde{T}(n, m)$ for all $0 \le m \le n$, proving both formulas in Theorem 1.1(b).
+\end{proof}
+
+\subsection{Differential Laws, Bala's Conjecture (ii), and Inverse Recurrence}
+
+\begin{proposition}[Proof of Theorem 1.1(c)]
+For every $n \ge 0$, $Q_{n+1}(Y) = Y Q_n'(Y) + B_{n+1}(Y)$ and $R_{n+1}(X) = n X R_n(X) - X^2 R_n'(X) + B^*_{n+1}(X)$.
+
+\end{proposition}
+\begin{proof}
+Compare coefficients of $Y^m$ in the first identity. For $m = 0$, $[Y^0] Q_{n+1}(Y) = \widetilde{T}(n + 1, 0) = 0 = 0 + S(n + 1, 0)$. For $1 \le m \le n + 1$, $[Y^m] Q_{n+1}(Y) = \widetilde{T}(n + 1, m) = m \widetilde{T}(n, m) + S(n + 1, m) = [Y^m](Y Q_n'(Y) + B_{n+1}(Y))$ (with $\widetilde{T}(n, n + 1) = 0$ when $m = n + 1$). For $m > n + 1$, both coefficients vanish.
+
+For the second identity, compare coefficients of $X^k$. For $k > n + 1$, both sides have coefficient $0$; for $k = n + 1$, $[X^{n+1}] R_{n+1}(X) = T(n + 1, n + 1) = 0$, $[X^{n+1}] B^*_{n+1}(X) = 0$, and $[X^{n+1}](n X R_n - X^2 R_n') = n T(n, n) - n T(n, n) = 0$. For $k = 0$, $[X^0] R_{n+1}(X) = 1 = S(n + 1, n + 1) = [X^0] B^*_{n+1}(X)$ and $[X^0](n X R_n - X^2 R_n') = 0$. For $1 \le k \le n$, setting $m = n + 1 - k \in \{1, \ldots, n\}$, we have $[X^k](n X R_n - X^2 R_n' + B^*_{n+1}) = (n - (k - 1)) T(n, k - 1) + S(n + 1, n + 1 - k) = m \widetilde{T}(n, m) + S(n + 1, m) = \widetilde{T}(n + 1, m) = T(n + 1, k)$.
+\end{proof}
+
+Recall that the Touchard polynomials satisfy both the differential recurrence $B_{n+1}(Y) = Y (B_n'(Y) + B_n(Y))$ and the classical binomial recurrence $B_{n+1}(Y) = Y \sum_{j=0}^{n} \binom{n}{j} B_j(Y)$ for all $n \ge 0$ (verified immediately by induction on $n$ via Pascal's rule and $B_{j+1}(Y) = Y(B_j'(Y) + B_j(Y))$). Define the shifted sequence $A_0(Y) = 0$ and $A_m(Y) = Q_{m-1}(Y)$ for $m \ge 1$.
+
+\begin{proposition}[Proof of Theorem 1.1(d)]
+For every $n \ge 1$,
+\[
+  Q_n(Y) = Y \sum_{j=1}^{n} \binom{n}{j} Q_{j-1}(Y) = Y \sum_{j=0}^{n} \binom{n}{j} A_j(Y),
+\]
+and equivalently $R_n(X) = n X^{n-1} + \sum_{k=1}^{n-1} \binom{n}{k+1} X^{n-k-1} R_k(X)$, with $g_n = \sum_{k=0}^{n-1} \binom{n}{k+1} g_k$ at $X = 1$.
+
+\end{proposition}
+\begin{proof}
+Set $\Delta_n(Y) = Q_n(Y) - Y \sum_{j=1}^{n} \binom{n}{j} Q_{j-1}(Y)$ for $n \ge 1$. At $n = 1$, $Q_1(Y) = Y$ and $Y \binom{1}{1} Q_0(Y) = Y$, so $\Delta_1(Y) = 0$. Suppose $\Delta_n(Y) = 0$ for a given $n \ge 1$. Applying Proposition 2.4 twice and differentiating $\Delta_n(Y) = 0$ yields
+\[
+\begin{aligned}
+Q_{n+1}(Y) &= Y Q_n'(Y) + B_{n+1}(Y) \\
+  &= Y \sum_{j=1}^{n} \binom{n}{j} Q_{j-1}(Y) + Y \sum_{j=1}^{n} \binom{n}{j} Y Q_{j-1}'(Y) + B_{n+1}(Y) \\
+  &= Y \sum_{j=1}^{n} \binom{n}{j} Q_{j-1}(Y) + Y \sum_{j=1}^{n} \binom{n}{j} \bigl(Q_j(Y) - B_j(Y)\bigr) + Y \sum_{j=0}^{n} \binom{n}{j} B_j(Y) \\
+  &= Y \sum_{j=1}^{n} \binom{n}{j} Q_{j-1}(Y) + Y \sum_{j=2}^{n+1} \binom{n}{j - 1} Q_{j-1}(Y) + Y B_0(Y).
+\end{aligned}
+\]
+Since $B_0(Y) = 1 = Q_0(Y)$ and $\binom{n}{1} + 1 = \binom{n + 1}{1}$, $\binom{n}{j} + \binom{n}{j - 1} = \binom{n + 1}{j}$ for $2 \le j \le n$, and $\binom{n}{n} = \binom{n + 1}{n + 1}$, the right-hand side collapses to $Y \sum_{j=1}^{n+1} \binom{n + 1}{j} Q_{j-1}(Y)$, so $\Delta_{n+1}(Y) = 0$.
+
+Now reverse coefficients: for $0 \le r \le n$, extracting $[Y^{n-r}]$ from the sum $Q_n(Y) = Y \sum_{j=1}^{n} \binom{n}{j} Q_{j-1}(Y)$ separates the $j = 1$ term $n Y Q_0(Y) = n Y$ (which contributes $n [Y^{n-1}]$) from the terms $j = k + 1$ with $1 \le k \le n - 1$, for which $[Y^{n-r}](Y Q_k(Y))$ equals $\widetilde{T}(k, n - 1 - r) = T(k, r - (n - k - 1)) = [X^r](X^{n-k-1} R_k(X))$. Thus $R_n(X) = n X^{n-1} + \sum_{k=1}^{n-1} \binom{n}{k+1} X^{n-k-1} R_k(X)$ for all $n \ge 1$. Evaluating at $X = 1$ and using $g_0 = 1$ puts the $n = \binom{n}{1} g_0$ term into $\sum_{k=0}^{n-1} \binom{n}{k+1} g_k = g_n$.
+\end{proof}
+
+Applying binomial inversion immediately yields the companion alternating recurrence of Dragovich and Misic \cite[eq. (3.9)]{DM14}.
+
+\begin{proposition}[{Inverse binomial recurrence; cf. \cite[eq. (3.9)]{DM14}}]
+For every $n \ge 1$,
+\[
+  \sum_{j=1}^{n+1} (-1)^j \binom{n + 1}{j} X^{n + 1 - j} R_j(X) = (-1)^{n+1} R_n(X).
+\]
+
+\end{proposition}
+\begin{proof}
+Substitute the reversed recurrence $Q_j(Y) = Y \sum_{i=1}^{j} \binom{j}{i} Q_{i-1}(Y)$ ($j \ge 1$) from Proposition 2.5 and exchange the order of summation:
+\[
+\begin{aligned}
+\sum_{j=1}^{n+1} (-1)^j \binom{n + 1}{j} Q_j(Y)
+  &= Y \sum_{i=1}^{n+1} Q_{i-1}(Y) \sum_{j=i}^{n+1} (-1)^j \binom{n + 1}{j} \binom{j}{i} \\
+  &= Y \sum_{i=1}^{n+1} (-1)^i \binom{n + 1}{i} Q_{i-1}(Y) \sum_{r=0}^{n + 1 - i} (-1)^r \binom{n + 1 - i}{r}.
+\end{aligned}
+\]
+The inner alternating binomial sum equals $(1 - 1)^{n + 1 - i}$, which vanishes for every $1 \le i \le n$ and equals $1$ for $i = n + 1$, leaving $(-1)^{n+1} Y Q_n(Y)$. Substituting $Y = 1/X$ and multiplying by $X^{n+1}$ (using $X^{n+1} Q_j(1/X) = X^{n + 1 - j} R_j(X)$ and $X^{n+1} (X^{-1} Q_n(1/X)) = R_n(X)$) yields the stated identity in $\mathbb{Z}[X]$.
+\end{proof}
+
+\section{The Pascal Pencil, Bala's Conjecture (iii), Touchard--Bell Sandwich, and Ultra-Log-Concavity}
+
+\subsection{Strict Nodal Real-Rootedness of the Pascal Pencil}
+
+Say that a polynomial $p \in \mathbb{R}[y]$ \emph{has nodal roots of degree $d$ at $a_0 < a_1 < \ldots < a_{d-1}$} if $\deg p = d$, the leading coefficient of $p$ is strictly positive, $a_i \le 0$ for all $0 \le i < d$, and the real zeros of $p$ are precisely $\{a_0, \ldots, a_{d-1}\}$ (so $p(y) = c \prod_{i=0}^{d-1} (y - a_i)$ with $c > 0$, every root is real and simple, and $(-1)^{d-i} p(y)$ flips sign across $a_i$; in particular $a_i < 0$ for all $0 \le i \le d - 2$, and only $a_{d-1}$ can equal $0$). Recall the fundamental intermediate-value addition lemma for nodal polynomials:
+
+\begin{lemma}[Nodal Pascal step lemma]
+Let $d \ge 0$. Suppose $f \in \mathbb{R}[y]$ has nodal roots $a_0 < \ldots < a_{d-1} \le 0$ of degree $d$ and $g \in \mathbb{R}[y]$ has nodal roots $b_0 < \ldots < b_d \le 0$ of degree $d + 1$ satisfying the interlacing inequalities $b_i < a_i$ and $a_i \le b_{i+1}$ for all $0 \le i < d$ (with $a_i < b_{i+1}$ whenever $a_i < 0$; hence equality can occur only at $i = d - 1$ when $a_{d-1} = b_d = 0$). Then $h = f + g$ has nodal roots $c_0 < \ldots < c_d \le 0$ of degree $d + 1$ satisfying:
+
+\begin{enumerate}
+\item $c_0 < b_0$;
+\item for every $0 \le i < d$, $a_i < c_{i+1} < b_{i+1}$ if $a_i < 0$, and $c_d = 0$ if $i = d - 1$ with $a_{d-1} = b_d = 0$ (in particular, $c_k < b_k$ whenever $b_k < 0$, and also $c_d < b_d = 0$ whenever either $d = 0$ or $a_{d-1} < 0$).
+\end{enumerate}
+
+\end{lemma}
+\begin{proof}
+Write $f(y) = \alpha \prod_{j=0}^{d-1} (y - a_j)$ and $g(y) = \beta \prod_{j=0}^{d} (y - b_j)$ with $\alpha, \beta > 0$. Since $\deg f = d < d + 1 = \deg g$, the sum $h = f + g$ has degree $d + 1$ and positive leading coefficient $\beta$. Thus $(-1)^{d+1} h(y) \to +\infty$ as $y \to -\infty$. At $y = b_0$, we have $g(b_0) = 0$ and $b_0 - a_j < 0$ for all $0 \le j < d$ (and $b_0 < 0$ if $d = 0$ with $b_0 < 0$, while if $d = 0$ and $b_0 = 0$ then $h(0) = \alpha > 0$ so $c_0 = b_0 - \alpha/\beta < b_0$), giving $(-1)^{d+1} h(b_0) = -(-1)^d f(b_0) = -\alpha \prod_{j=0}^{d-1} (a_j - b_0) < 0$. By the intermediate value theorem, $h$ has a zero $c_0 \in (-\infty, b_0)$, and $c_0 < b_0 \le 0$.
+
+Next, for each $0 \le i < d$:
+
+\begin{itemize}
+\item If $a_i < 0$, then $a_i < b_{i+1} \le 0$. At $y = a_i$, $f(a_i) = 0$, the $i + 1$ factors $a_i - b_0, \ldots, a_i - b_i$ are positive, and the $d - i$ factors $a_i - b_{i+1}, \ldots, a_i - b_d$ are negative, so $(-1)^{d - i} h(a_i) = (-1)^{d - i} g(a_i) > 0$. At $y = b_{i+1}$, $g(b_{i+1}) = 0$, the $i + 1$ factors $b_{i+1} - a_0, \ldots, b_{i+1} - a_i$ are positive, and the $d - 1 - i$ factors $b_{i+1} - a_{i+1}, \ldots, b_{i+1} - a_{d-1}$ are negative (because $b_{i+1} < a_{i+1} < \ldots < a_{d-1}$ when $i + 1 < d$), so $(-1)^{d - i} h(b_{i+1}) = -(-1)^{d - 1 - i} f(b_{i+1}) < 0$. The intermediate value theorem therefore yields a zero $c_{i+1} \in (a_i, b_{i+1})$.
+\item If $a_i = 0$, then $i = d - 1$ and $0 = a_{d-1} \le b_d \le 0$ forces $b_d = 0$, so $h(0) = f(0) + g(0) = 0$ and we set $c_d = 0$.
+\end{itemize}
+
+The $d + 1$ zeros satisfy $c_0 < b_0 < a_0 < c_1 < b_1 < \ldots \le c_d \le 0$ (with strict inequalities throughout since $a_{d-2} < b_{d-1} < a_{d-1} = 0 = c_d$ even in the tie case). Because $\deg h = d + 1$, $h$ can have no other zeros, so $h(y) = \beta \prod_{k=0}^{d} (y - c_k)$ has nodal roots $c_0 < \ldots < c_d \le 0$ with all stated inequalities.
+\end{proof}
+
+\begin{lemma}[Pascal-pencil structural identities]
+For every $s \in \mathbb{R}$, the pencil $P_{N, r}(y; s) = \sum_{j=0}^{r} \binom{r}{j} (A_{N - r + j}(y) + s B_{N - r + j}(y))$ satisfies:
+
+\begin{enumerate}
+\item (Multiplication along column $0$.) For every $N \ge 1$, $P_{N+1, 0}(y; s) = y P_{N, N}(y; s)$.
+\item (Pascal triangle rule.) For every $N \ge 1$ and $0 \le r \le N$, $P_{N+1, r+1}(y; s) = P_{N, r}(y; s) + P_{N+1, r}(y; s)$.
+\item (Specializations.) $P_{N, 0}(y; 0) = Q_{N-1}(y)$ for $N \ge 1$; $P_{N, N}(y; 0) = y^{-1} Q_N(y)$ for $N \ge 1$; and $s^{-1} (P_{N, r}(y; s) - P_{N, r}(y; 0)) = \sum_{j=0}^{r} \binom{r}{j} B_{N-r+j}(y)$ for $s > 0$ (which equals $y^{-1} B_{N+1}(y)$ at $r = N$ and $B_N(y)$ at $r = 0$).
+\end{enumerate}
+
+\end{lemma}
+\begin{proof}
+For (1), $P_{N+1, 0}(y; s) = A_{N+1}(y) + s B_{N+1}(y) = Q_N(y) + s B_{N+1}(y)$; applying Proposition 2.5 to $Q_N(y)$ and the Touchard binomial recurrence $B_{N+1}(y) = y \sum_{j=0}^{N} \binom{N}{j} B_j(y)$ yields $y \sum_{j=0}^{N} \binom{N}{j} (A_j(y) + s B_j(y)) = y P_{N, N}(y; s)$. For (2), write $u_m(y) = A_m(y) + s B_m(y)$; shifting the summation index in $P_{N+1, r}(y; s) = \sum_{j=0}^{r} \binom{r}{j} u_{N+1-r+j}(y)$ and applying $\binom{r}{j} + \binom{r}{j - 1} = \binom{r + 1}{j}$ gives $P_{N, r}(y; s) + P_{N+1, r}(y; s) = \sum_{j=0}^{r+1} \binom{r + 1}{j} u_{N-r+j}(y) = P_{N+1, r+1}(y; s)$. Part (3) is immediate from the definition and (1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.2]
+\emph{(a)} We treat $s > 0$ and $s = 0$ in turn.
+
+\emph{Case $s > 0$.} Define $u_m(y) = A_m(y) + s B_m(y)$ for $m \ge 0$, so $u_0(y) = s > 0$, $u_1(y) = 1 + s y$, and $u_m(0) = Q_{m-1}(0) + s B_m(0) = 0$ for all $m \ge 2$. We prove by induction on $N \ge 1$ that there exist root arrays $(a^{(N, r)})_{0 \le r \le N}$ such that each $P_{N, r}(y; s)$ has nodal roots $a^{(N, r)}_0 < \ldots < a^{(N, r)}_{N-1} \le 0$ of degree $N$, with $a^{(N, N)}_{N-1} < 0$, the step monotonicity $a^{(N, r+1)}_k \le a^{(N, r)}_k$ for all $0 \le r < N$ and $0 \le k < N$ (strict whenever $a^{(N, r)}_k < 0$), and the column-$0$ comparison $a^{(N, r)}_k < a^{(N, 0)}_k$ (whenever $a^{(N, 0)}_k < 0$) and $a^{(N, 0)}_k < a^{(N, r)}_{k+1}$ (for all $k + 1 < N$) for every $1 \le r \le N$.
+
+For $N = 1$, $P_{1, 0}(y; s) = 1 + s y$ has degree $1$, leading coefficient $s > 0$, and unique root $a^{(1, 0)}_0 = -1/s < 0$, while $P_{1, 1}(y; s) = (1 + s) + s y$ has unique root $a^{(1, 1)}_0 = -(1 + s)/s < -1/s = a^{(1, 0)}_0 < 0$.
+
+Assume the claim holds for $N \ge 1$. By Lemma 3.2(1), $P_{N+1, 0}(y; s) = y P_{N, N}(y; s)$ is nodal of degree $N + 1$ with roots $a^{(N+1, 0)}_k = a^{(N, N)}_k < 0$ ($0 \le k < N$) and $a^{(N+1, 0)}_N = 0$. We construct $a^{(N+1, r)}$ recursively for $r = 0, 1, \ldots, N$ using $P_{N+1, r+1} = P_{N, r} + P_{N+1, r}$ (Lemma 3.2(2)) and Lemma 3.1, verifying at each $0 \le r \le N$ the cross-row interlacing $a^{(N+1, r)}_k < a^{(N, r)}_k$ and $a^{(N, r)}_k \le a^{(N+1, r)}_{k+1}$ for all $0 \le k < N$ (strict whenever $a^{(N, r)}_k < 0$). At $r = 0$, the row-$N$ comparison $1 \le N$ gives $a^{(N+1, 0)}_k = a^{(N, N)}_k < a^{(N, 0)}_k$ (when $a^{(N, 0)}_k < 0$, and trivially when $a^{(N, 0)}_k = 0$ since $a^{(N, N)}_k < 0$), $a^{(N, 0)}_k < a^{(N, N)}_{k+1} = a^{(N+1, 0)}_{k+1}$ for $k + 1 < N$, and $a^{(N, 0)}_{N-1} \le 0 = a^{(N+1, 0)}_N$ (strict if $a^{(N, 0)}_{N-1} < 0$). Given the invariant at $r \le N$, Lemma 3.1 applied to $f = P_{N, r}$ (degree $N$) and $g = P_{N+1, r}$ (degree $N + 1$) produces nodal roots $a^{(N+1, r+1)}_0 < \ldots < a^{(N+1, r+1)}_N \le 0$ satisfying $a^{(N+1, r+1)}_k \le a^{(N+1, r)}_k$ (strict whenever $a^{(N+1, r)}_k < 0$, and in particular for all $0 \le k < N$) and $a^{(N, r)}_k \le a^{(N+1, r+1)}_{k+1}$ (strict whenever $a^{(N, r)}_k < 0$). When $r + 1 \le N$, this advances the cross-row interlacing to $r + 1$:
+
+\begin{itemize}
+\item \emph{Left inequality ($0 \le k < N$):} chaining one-step decreases gives $a^{(N+1, r+1)}_k < a^{(N+1, r)}_k \le a^{(N+1, 0)}_k = a^{(N, N)}_k$, while chaining row-$N$ step decreases from $r + 1$ to $N$ gives $a^{(N, N)}_k \le a^{(N, r+1)}_k$; hence $a^{(N+1, r+1)}_k < a^{(N, r+1)}_k$.
+\item \emph{Right inequality ($0 \le k < N$):} by row-$N$ step monotonicity, $a^{(N, r+1)}_k \le a^{(N, r)}_k \le a^{(N+1, r+1)}_{k+1}$; if $a^{(N, r+1)}_k < 0$, then either $a^{(N, r)}_k < 0$ (making both inequalities strict) or $a^{(N, r)}_k = 0$ (making $a^{(N, r+1)}_k < 0 \le a^{(N+1, r+1)}_{k+1}$ strict).
+\end{itemize}
+
+At $r = N$, since $a^{(N, N)}_{N-1} < 0$, Lemma 3.1(2) yields $a^{(N+1, N+1)}_N < 0$. Finally, for every $1 \le j \le N + 1$: chaining one-step decreases from $0$ to $j$ gives $a^{(N+1, j)}_k < a^{(N+1, 0)}_k$ whenever $a^{(N+1, 0)}_k < 0$; and for every $k + 1 < N + 1$ (so $k < N$ and $a^{(N, N)}_k < 0$), we have $a^{(N+1, 0)}_k = a^{(N, N)}_k \le a^{(N, j-1)}_k \le a^{(N+1, j)}_{k+1}$, which is strict because $a^{(N, N)}_k < a^{(N, j-1)}_k$ when $j - 1 < N$ (by strict row-$N$ step decrease at $r = N - 1$, as $a^{(N, N)}_k < 0$ forces either $a^{(N, j-1)}_k = 0 > a^{(N, N)}_k$ or $a^{(N, j-1)}_k < 0$) and $a^{(N, N)}_k < a^{(N+1, N+1)}_{k+1}$ when $j - 1 = N$ (by Lemma 3.1(2)). This closes the induction on $N$. (In fact, applying the same step induction to the shifted sub-array starting at any column $i$ yields full pairwise interlacing $a^{(N, j)}_k < a^{(N, i)}_k$ and $a^{(N, i)}_k < a^{(N, j)}_{k+1}$ for all $0 \le i < j \le N$, as formalized in \texttt{OeisA163940.lean}.)
+
+\emph{Case $s = 0$.} Here $\deg P_{N, r}(y; 0) = N - 1$ (since $A_m(y) = Q_{m-1}(y)$ has degree $m - 1$ and positive leading coefficient $T(m - 1, 0) = 1$ for $m \ge 1$). For $N = 1$, $P_{1, 0}(y; 0) = P_{1, 1}(y; 0) = 1$ is nodal of degree $0$ (splitting, separable, and vacuously negative-rooted). For $N = 2$, $P_{2, 0}(y; 0) = Q_1(y) = y$ (root $0$), $P_{2, 1}(y; 0) = 1 + y$ (root $-1$), and $P_{2, 2}(y; 0) = 2 + y$ (root $-2 < -1 < 0$), all nodal of degree $1$. The exact same Pascal induction on $N \ge 2$ via Lemma 3.2(1)--(2) proves that every $P_{N, r}(y; 0)$ ($0 \le r \le N$) is nodal of degree $N - 1$ with roots $q^{(N, r)}_0 < \ldots < q^{(N, r)}_{N-2} \le 0$ (having $0$ as a root if and only if $r \le N - 2$, and strictly negative roots for $r \in \{N - 1, N\}$), and satisfies $q^{(N, j)}_k < q^{(N, i)}_k$ (whenever $q^{(N, i)}_k < 0$) and $q^{(N, i)}_k < q^{(N, j)}_{k+1}$ ($k + 1 < N - 1$) for all $0 \le i < j \le N$. In both cases $s > 0$ and $s = 0$, every nodal polynomial splits over $\mathbb{R}$ and is separable (as a nonzero scalar multiple of a product of pairwise coprime linear factors $y - a_i$), with all zeros in $(-\infty, 0]$ and strictly in $(-\infty, 0)$ when $r = N$. This proves (a).
+
+\emph{(b)} For $n = 0$, $R_0(x) = 1$ has no zeros. For $n \ge 1$, Lemma 3.2(3) gives $Q_n(y) = y P_{n, n}(y; 0)$, where $P_{n, n}(y; 0)$ is nodal of degree $n - 1$ with strictly negative zeros $q_{n, 0} < q_{n, 1} < \ldots < q_{n, n-2} < 0$. Since $T(n, n) = 0$ and $T(n, n - 1) = n > 0$, we have $\deg R_n = n - 1$ with leading coefficient $n$, and for every nonzero $x$, $R_n(x) = x^n Q_n(1/x) = x^{n-1} P_{n, n}(1/x; 0)$. Because $u \mapsto 1/u$ is strictly increasing on $(-\infty, 0)$, the numbers $r_{n, i} = 1 / q_{n, i}$ satisfy
+\[
+  r_{n, 0} < r_{n, 1} < \ldots < r_{n, n-2} < 0
+\]
+and are $n - 1$ distinct real zeros of the degree-$(n - 1)$ polynomial $R_n(x)$. Thus $R_n(x) = n \prod_{i=0}^{n-2} (x - r_{n, i})$ over $\mathbb{R}$ and hence also over $\mathbb{C}$, so every $z \in \mathbb{C}$ with $R_n(z) = 0$ equals some $r_{n, i} \in \mathbb{R}$ and satisfies $\mathrm{Im}(z) = 0$.
+
+\emph{(c)} Let $n \ge 2$. In row $N = n + 1$ of the $s = 0$ Pascal pencil, $P_{n+1, 0}(y; 0) = Q_n(y) = y P_{n, n}(y; 0)$ has nodal roots $q_{n, 0} < \ldots < q_{n, n-2} < q_{n, n-1} = 0$, while $P_{n+1, n+1}(y; 0) = y^{-1} Q_{n+1}(y)$ has strictly negative nodal roots $q_{n+1, 0} < \ldots < q_{n+1, n-1} < 0$. The comparison $0 < n + 1$ in row $n + 1$ gives $q_{n+1, i} < q_{n, i} < q_{n+1, i+1} < 0$ for every $0 \le i \le n - 2$. Applying the strictly increasing involution $u \mapsto 1/u$ on $(-\infty, 0)$ yields $r_{n+1, i} < r_{n, i} < r_{n+1, i+1} < 0$ for all $0 \le i \le n - 2$.
+\end{proof}
+
+\subsection{Proof of the Two-Sided Touchard--Bell Interlacing Sandwich}
+
+Define the parallel Touchard Pascal triangle $B_{N, r}(y) = \sum_{j=0}^{r} \binom{r}{j} B_{N - r + j}(y)$ for $N \ge 1$ and $0 \le r \le N$, which obeys $B_{N+1, 0}(y) = B_{N+1}(y) = y B_{N, N}(y)$ and $B_{N+1, r+1}(y) = B_{N, r}(y) + B_{N+1, r}(y)$, with $P_{N, r}(y; s) = P_{N, r}(y; 0) + s B_{N, r}(y)$. The exact same Pascal induction (starting from $B_{1, 0}(y) = y$ and $B_{1, 1}(y) = 1 + y$) reproves Harper's theorem \cite{Har67}: for every $n \ge 1$, $B_{n, n}(y) = y^{-1} B_{n+1}(y)$ is nodal of degree $n$ with strictly negative zeros $b_{n+1, 0} < b_{n+1, 1} < \ldots < b_{n+1, n-1} < 0$ (and $B_{1, 0}(y) = y$ implies $B_1(y) = y$ has no negative zeros, while for $n \ge 2$, $B_n(y) = y B_{n-1, n-1}(y)$ has $n - 1$ negative zeros $b_{n, 0} < \ldots < b_{n, n-2} < 0$ strictly interlacing those of $B_{n+1}$: $b_{n+1, i} < b_{n, i} < b_{n+1, i+1} < 0$ for $0 \le i \le n - 2$). Setting $b^*_{n, i} = 1 / b_{n, i}$ yields the $n - 1$ simple strictly negative zeros $b^*_{n, 0} < \ldots < b^*_{n, n-2} < 0$ of $B^*_n(x)$ for every $n \ge 1$.
+
+To establish the two-sided sandwich of Theorem 1.3(a), we must prove in the reversed $y$-variable that for every $n \ge 2$,
+\[
+  b_{n+1, i} < q_{n, i} < b_{n, i} < b_{n+1, i+1} < 0 \qquad (0 \le i \le n - 2).
+\]
+This breaks into two complementary analytic lemmas---one sending $s \downarrow 0$ in the pencil $P_{n, n}(y; s) = P_{n, n}(y; 0) + s B_{n, n}(y)$ to force the lower bound $b_{n+1, i} < q_{n, i}$, and one comparing the logarithmic derivatives of the Laguerre operator $\mathcal{L} f(y) = y f'(y) + (y + 1) f(y)$ to force the upper bound $q_{n, i} < b_{n, i}$.
+
+\begin{lemma}[Pencil deformation lower bound]
+Let $r \ge 1$. Suppose $f \in \mathbb{R}[y]$ is nodal of degree $r$ with roots $q_0 < \ldots < q_{r-1} \le 0$, $g \in \mathbb{R}[y]$ is nodal of degree $r + 1$ with roots $b_0 < \ldots < b_r \le 0$, and for every $s > 0$ the pencil $f + s g$ is nodal of degree $r + 1$. Then $b_i < q_i$ for every $0 \le i \le r - 1$.
+
+\end{lemma}
+\begin{proof}
+For each $s > 0$, let $z_0(s) < z_1(s) < \ldots < z_r(s) \le 0$ be the $r + 1$ nodal roots of $h_s = f + s g$. We first note two limiting inequalities and a topological ordering step:
+
+\begin{enumerate}
+\item \emph{Small-$s$ localization:} For every $0 \le i < r$ and every $\varepsilon > 0$, choosing a point $u_i \in (\max(q_i - \varepsilon, q_{i-1}), q_i)$ (with $q_{-1} = -\infty$) and, if $i + 1 < r$, $v_i \in (q_i, \min(q_i + \varepsilon, q_{i+1}))$ (or $v_{r-1} = q_{r-1} + \varepsilon$), the strict sign alternation of $f$ at the $r + 1$ points $u_0 < v_0 \le u_1 < \ldots < v_{r-1}$ persists for $h_s = f + s g$ for all sufficiently small $s > 0$, while $(-1)^{r+1} h_s(y) \to +\infty$ as $y \to -\infty$ and $(-1)^{r+1} h_s(u_0) = -(-1)^r h_s(u_0) < 0$ gives an additional root $z_0(s) < u_0$. Accounting for all $r + 1$ roots of $h_s$ forces $z_{i+1}(s) \in (u_i, v_i)$ for all $0 \le i < r$, so $\lim_{s \downarrow 0} z_{i+1}(s) = q_i$, while $z_0(s) \to -\infty$.
+\item \emph{Large-$s$ localization:} Writing $s^{-1} h_s = g + s^{-1} f$, the strict sign alternation of $g$ at points separating $b_0 < b_1 < \ldots < b_r$ persists for all sufficiently large $s > 0$, giving $\lim_{s \to +\infty} z_i(s) = b_i$ for every $0 \le i \le r$.
+\item \emph{Strict monotonicity of the pencil roots toward $b_i$:} Fix $0 \le i < r$ and consider $w = q_i$. For every $s > 0$, $h_s(w) = s g(w)$. In fact, fix any $0 \le i < r$ and form the open subsets of $(0, \infty)$:
+\[
+  A_i = \{s > 0 : z_i(s) < q_i\}, \qquad B_i = \{s > 0 : q_i < z_i(s)\}.
+\]
+   Both $A_i$ and $B_i$ are open in $(0, \infty)$ because the simple ordered roots $s \mapsto z_i(s)$ vary continuously on $(0, \infty)$ (by strict sign alternation of $h_s$ on small intervals around $z_0(s), \ldots, z_r(s)$), and they are disjoint. For small $s > 0$, $z_i(s) < z_{i+1}(s) \to q_i$ (and for $s$ small, $z_0(s) \to -\infty < q_0$ while $z_i(s) \to q_{i-1} < q_i$ for $i \ge 1$), so $A_i$ is nonempty.
+\end{enumerate}
+
+Suppose first that $g(q_i) \ne 0$. Then $h_s(q_i) = s g(q_i) \ne 0$ for every $s > 0$, so $z_i(s) \ne q_i$ for every $s > 0$, giving a partition $(0, \infty) = A_i \sqcup B_i$. By connectedness of $(0, \infty)$ and $A_i \ne \emptyset$, we obtain $B_i = \emptyset$, so $z_i(s) < q_i$ for all $s > 0$. Passing to the limit $s \to +\infty$ via (2) gives $b_i = \lim_{s \to +\infty} z_i(s) \le q_i$, and since $g(b_i) = 0 \ne g(q_i)$, this improves immediately to $b_i < q_i$.
+
+It remains to consider the case $g(q_i) = 0$, so $q_i = b_j$ for a unique $0 \le j \le r$. Since $f(q_i) = g(q_i) = 0$, we have $h_s(q_i) = 0$ for every $s > 0$, so $q_i$ is one of the simple roots of $h_s$; moreover, the signs of the nonzero derivatives $f'(q_i)$ and $g'(q_i)$ are $(-1)^{r - 1 - i}$ and $(-1)^{r - j}$ respectively. Because $h_s'(q_i) = f'(q_i) + s g'(q_i) \ne 0$ for \emph{every} $s > 0$ (as $h_s$ is separable), $f'(q_i)$ and $g'(q_i)$ must have the \emph{same} sign, so $j \equiv i + 1 \pmod{2}$ (in particular $j \ne i$). Meanwhile, the index $m(s) \in \{0, \ldots, r\}$ such that $z_{m(s)}(s) = q_i$ is locally constant on $(0, \infty)$ (by continuity and strict separation of the roots of $h_s$), hence constant on $(0, \infty)$. By (1), $m(s) = i + 1$ for small $s > 0$; by (2), $m(s) = j$ for large $s > 0$. Thus $j = i + 1$, so $b_i < b_{i+1} = q_i$. In both cases, $b_i < q_i$ holds strictly for every $0 \le i < r$.
+\end{proof}
+
+\begin{lemma}[Logarithmic-derivative Laguerre operator propagation]
+Define $\mathcal{L} f(y) = y f'(y) + (y + 1) f(y)$. Let $m \ge 1$, and suppose $f, g \in \mathbb{R}[y]$ are nodal of degree $m$ with roots $q_0 < \ldots < q_{m-1} \le 0$ and $b_0 < \ldots < b_{m-1} \le 0$ strictly interlacing as $q_i < b_i$ ($0 \le i < m$) and $b_i < q_{i+1}$ ($0 \le i < m - 1$). Suppose $\mathcal{L} g$ is nodal of degree $m + 1$ with strictly negative roots $r_0 < \ldots < r_m < 0$ satisfying $r_j < b_j < r_{j+1}$ ($0 \le j < m$). Then for every $0 \le k \le m$, $(-1)^{m - k} (\mathcal{L} f)(r_k) > 0$.
+
+\end{lemma}
+\begin{proof}
+Fix $0 \le k \le m$ and set $x = r_k < 0$. By $r_j < b_j < r_{j+1}$, we have $b_i < x$ for all $0 \le i < k$ and $x < b_i$ for all $k \le i < m$, so $g(x) \ne 0$ and the logarithmic derivative identity $(\mathcal{L} g)(x) / (x g(x)) = 1 + x^{-1} + \sum_{i=0}^{m-1} (x - b_i)^{-1}$ together with $(\mathcal{L} g)(x) = 0$ gives
+\[
+  1 + \frac{1}{x} + \sum_{i=0}^{m-1} \frac{1}{x - b_i} = 0.
+\]
+Since $q_i < b_i < x$ for all $0 \le i < k$, we have $q_i < x$ for all $i < k$; and for $i \ge k + 1$ (if $k < m$), we have $x < b_k < q_{k+1} \le q_i$. Thus only the relative position of $x$ and $q_k$ (when $k < m$) yields three cases:
+
+\begin{enumerate}
+\item \emph{$k = m$, or $k < m$ with $x < q_k$.} Then $q_i < x$ for $i < k$ and $x < q_i$ for $i \ge k$, so $f(x) \ne 0$ has exact sign $(-1)^{m - k}$. Moreover, for every $0 \le i < m$, $q_i < b_i$ and $x - q_i, x - b_i$ have the \emph{same} sign (both positive for $i < k$, both negative for $i \ge k$), so $(x - q_i)(x - b_i) > 0$ and
+\[
+  \frac{1}{x - q_i} - \frac{1}{x - b_i} = \frac{q_i - b_i}{(x - q_i)(x - b_i)} < 0.
+\]
+   Summing over $0 \le i < m$ (nonempty since $m \ge 1$) yields
+\[
+  \frac{(\mathcal{L} f)(x)}{x f(x)} = 1 + \frac{1}{x} + \sum_{i=0}^{m-1} \frac{1}{x - q_i} < 1 + \frac{1}{x} + \sum_{i=0}^{m-1} \frac{1}{x - b_i} = 0.
+\]
+Since $x < 0$, multiplying through by $x (-1)^{m-k} f(x) < 0$ reverses this strict inequality and gives $(-1)^{m-k} (\mathcal{L} f)(x) > 0$.
+\item \emph{$k < m$ and $x = q_k$.} Then $f(x) = 0$, giving $(\mathcal{L} f)(x) = x f'(q_k) = x \alpha \prod_{i < k} (q_k - q_i) \prod_{i > k} (q_k - q_i)$ with $\alpha > 0$. The first product is positive, the second has sign $(-1)^{m - 1 - k}$, and $x < 0$ supplies one additional sign $-1$, so $(-1)^{m - k} (\mathcal{L} f)(x) > 0$.
+\item \emph{$k < m$ and $q_k < x$.} Now $f(x) \ne 0$ has sign $(-1)^{m - 1 - k}$ (since $k + 1$ roots $q_0, \ldots, q_k$ lie below $x$). Set $q_m = 0$ and rewrite the comparison index-shifted: for $1 \le i \le k$, $b_{i-1} < q_i < x$ implies $0 < (x - b_{i-1})^{-1} < (x - q_i)^{-1}$; for $k + 1 \le i \le m - 1$, $x < b_{i-1} < q_i$ implies $(x - b_{i-1})^{-1} < (x - q_i)^{-1} < 0$; and for $i = m$, $x < b_{m-1} \le 0$ implies $(x - b_{m-1})^{-1} \le x^{-1}$. Combining these with $0 < (x - q_0)^{-1}$ gives
+\[
+  \frac{(\mathcal{L} f)(x)}{x f(x)} = 1 + \frac{1}{x - q_0} + \sum_{i=1}^{m-1} \frac{1}{x - q_i} + \frac{1}{x} > 1 + \sum_{j=0}^{m-1} \frac{1}{x - b_j} = -\frac{1}{x} > 0.
+\]
+   Since $x < 0$ and $(-1)^{m - k} f(x) < 0$, we have $x (-1)^{m-k} f(x) > 0$, so multiplying yields $(-1)^{m-k} (\mathcal{L} f)(x) > 0$ once again.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.3(a)]
+For every $n \ge 1$, the identity $Q_{n+1}(y) = y Q_n'(y) + B_{n+1}(y)$ rewritten in terms of $p_n(y) = P_{n, n}(y; 0) = y^{-1} Q_n(y)$ (degree $n - 1$) and $t_n(y) = B_{n-1, n-1}(y) = y^{-1} B_n(y)$ (degree $n - 1$, so $t_{n+1}(y) = y^{-1} B_{n+1}(y) = B_{n, n}(y)$ has degree $n$) reads
+\[
+  p_{n+1}(y) = y p_n'(y) + p_n(y) + t_{n+1}(y), \qquad t_{n+1}(y) = \mathcal{L} t_n(y) = y t_n'(y) + (y + 1) t_n(y).
+\]
+Indeed, $y p_{n+1}(y) = Q_{n+1}(y) = y (y p_n(y))' + y t_{n+1}(y) = y (y p_n'(y) + p_n(y) + t_{n+1}(y))$, and $y t_{n+1}(y) = B_{n+1}(y) = y ((y t_n(y))' + y t_n(y)) = y (y t_n'(y) + (y + 1) t_n(y))$. Notice also that adding $y p_n(y)$ turns $y p_n' + p_n$ into $\mathcal{L} p_n(y) = y p_n'(y) + (y + 1) p_n(y)$, so
+\[
+  p_{n+1}(y) = \mathcal{L} p_n(y) - y p_n(y) + t_{n+1}(y).
+\]
+
+We prove by induction on $n \ge 2$ that the roots $q_{n, 0} < \ldots < q_{n, n-2} < 0$ of $p_n$, $b_{n, 0} < \ldots < b_{n, n-2} < 0$ of $t_n$, and $b_{n+1, 0} < \ldots < b_{n+1, n-1} < 0$ of $t_{n+1}$ satisfy
+\[
+  b_{n+1, i} < q_{n, i} < b_{n, i} < b_{n+1, i+1} < 0 \qquad (0 \le i \le n - 2).
+\]
+\emph{Base case $n = 2$:} $p_2(y) = y + 2$ has $q_{2, 0} = -2$, $t_2(y) = y + 1$ has $b_{2, 0} = -1$, and $t_3(y) = y^2 + 3 y + 1$ has $b_{3, 0} = (-3 - \sqrt{5})/2 < -2 < -1 < (-3 + \sqrt{5})/2 = b_{3, 1} < 0$ (as $t_3(-2) = -1 < 0$ and $t_3(-1) = -1 < 0$, or directly by Lemma 3.3 for $b_{3, 0} < -2$ and Touchard interlacing for $-1 < b_{3, 1}$).
+
+\emph{Inductive step $n \to n + 1$ ($n \ge 2$):} Set $m = n - 1 \ge 1$. The induction hypothesis implies that the roots of $f = p_n$ and $g = t_n$ strictly interlace as $q_{n, i} < b_{n, i}$ ($0 \le i < m$) and $b_{n, i} < b_{n+1, i+1} < q_{n, i+1}$ ($0 \le i < m - 1$), while $\mathcal{L} g = t_{n+1}$ has strictly negative roots $r_k = b_{n+1, k}$ ($0 \le k \le m = n - 1$) strictly interlacing those of $t_n$. Applying Lemma 3.4 gives $(-1)^{m - k} (\mathcal{L} p_n)(r_k) > 0$ for every $0 \le k \le m$. Now evaluate $p_{n+1}(r_k)$: since $t_{n+1}(r_k) = 0$ and $p_{n+1}(y) = y p_n'(y) + p_n(y) + t_{n+1}(y) = \mathcal{L} p_n(y) - y p_n(y) + t_{n+1}(y)$, at $y = r_k < 0$ we also know the exact position of $r_k$ relative to $q_{n, 0}, \ldots, q_{n, m-1}$ from the induction hypothesis $r_i < q_{n, i} < b_{n, i} < r_{i+1}$: specifically, $q_{n, i} < r_k$ for all $0 \le i < k$ and $r_k < q_{n, i}$ for all $k \le i < m$. Hence $(-1)^{m - k} p_n(r_k) > 0$, and because $-r_k > 0$, we obtain
+\[
+  (-1)^{n - 1 - k} p_{n+1}(r_k) = (-1)^{m - k} (\mathcal{L} p_n)(r_k) + (-r_k) (-1)^{m - k} p_n(r_k) > 0 \qquad (0 \le k \le n - 1).
+\]
+As $y \to -\infty$, $(-1)^n p_{n+1}(y) \to +\infty$, whereas $(-1)^n p_{n+1}(r_0) = -(-1)^{n-1} p_{n+1}(r_0) < 0$, so $p_{n+1}$ has a root in $(-\infty, r_0)$; and for each $1 \le k \le n - 1$, $p_{n+1}(r_{k-1})$ and $p_{n+1}(r_k)$ have opposite signs, so $p_{n+1}$ has a root in $(r_{k-1}, r_k)$. Since $\deg p_{n+1} = n$, these $n$ roots are precisely $q_{n+1, 0} < \ldots < q_{n+1, n-1}$, proving the upper bound $q_{n+1, k} < r_k = b_{n+1, k}$ for every $0 \le k \le n - 1$ (along with $b_{n+1, k-1} < q_{n+1, k}$ for $1 \le k \le n - 1$).
+
+For the lower bound $b_{n+2, k} < q_{n+1, k}$ ($0 \le k \le n - 1$), apply Lemma 3.3 directly to $f = p_{n+1} = P_{n+1, n+1}(y; 0)$ (nodal of degree $n$) and $g = t_{n+2} = B_{n+1, n+1}(y)$ (nodal of degree $n + 1$), since $f + s g = P_{n+1, n+1}(y; s)$ is nodal of degree $n + 1$ for every $s > 0$ by Theorem 1.2(a). Combining this with the Touchard interlacing $b_{n+1, k} < b_{n+2, k+1} < 0$ completes the induction:
+\[
+  b_{n+2, k} < q_{n+1, k} < b_{n+1, k} < b_{n+2, k+1} < 0 \qquad (0 \le k \le n - 1).
+\]
+Finally, inverting via $x = 1/y$ (strictly increasing on $(-\infty, 0)$, with $r_{n, i} = 1/q_{n, i}$, $b^*_{n, i} = 1/b_{n, i}$, and $b^*_{n+1, i} = 1/b_{n+1, i}$) transforms $b_{n+1, i} < q_{n, i} < b_{n, i} < b_{n+1, i+1} < 0$ into $b^*_{n+1, i} < b^*_{n, i} < r_{n, i} < b^*_{n+1, i+1} < 0$ for all $n \ge 2$ and $0 \le i \le n - 2$.
+\end{proof}
+
+Table 2 illustrates the tightness of the two-sided Touchard--Bell sandwich for $2 \le n \le 5$ (rounded to six decimal places; notice in particular how closely the rightmost root $r_{n, n-2}$ hugs $b^*_{n+1, n-1}$).
+
+\begin{table}[ht]
+\centering
+\caption{Ordered negative real zeros of $B^*_{n+1}(x)$, $B^*_n(x)$, and $R_n(x)$ for $2 \le n \le 5$ (rounded to six decimal places), illustrating $b^*_{n+1, i} < b^*_{n, i} < r_{n, i} < b^*_{n+1, i+1} < 0$ (Theorem~1.3(a)).}\label{tab:roots}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$n$ & Zeros of $B^*_{n+1}(x)$ & Zeros of $B^*_n(x)$ & Zeros of $R_n(x)$ \\
+\midrule
+$2$ & $-2.618034, -0.381966$ & $-1.000000$ & $-0.500000$ \\
+$3$ & $-6.032934, -0.744391, -0.222674$ & $-2.618034, -0.381966$ & $-1.434259, -0.232408$ \\
+$4$ & $-13.157231, -1.312045,$ & $-6.032934, -0.744391, -0.222674$ & $-3.652765, -0.442600, -0.154635$ \\
+    & $\quad -0.377118, -0.153607$ & & \\
+$5$ & $-27.851700, -2.206285, -0.586900,$ & $-13.157231, -1.312045,$ & $-8.632515, -0.802709,$ \\
+    & $\quad -0.239189, -0.115926$ & $\quad -0.377118, -0.153607$ & $\quad -0.248741, -0.116034$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Strict Newton Ultra-Log-Concavity and Unimodality}
+
+\begin{proof}[Proof of Theorem 1.3(b)]
+Let $d = n - 1$ and $1 \le k \le d - 1$ (so $n \ge 3$). By Theorem 1.2(b), $p(x) = R_n(x) = \sum_{j=0}^{d} T(n, j) x^j$ has degree $d$ and $d$ distinct strictly negative real zeros. Applying Rolle's theorem $k - 1$ times shows that the $(k - 1)$-st derivative $p_1(x) = p^{(k-1)}(x)$ has degree $m = d - k + 1 \ge 2$ and $m$ distinct strictly negative real zeros. Forming the reciprocal polynomial $p_2(u) = u^m p_1(1/u) = \sum_{j=0}^{m} [x^{m-j}] p_1(x) \cdot u^j$ preserves degree $m$ (since $p_1(0) = (k - 1)! T(n, k - 1) > 0$) and produces $m$ distinct strictly negative real zeros. Applying Rolle's theorem $m - 2 = d - k - 1$ times yields a quadratic polynomial
+\[
+  Q(u) = p_2^{(m-2)}(u) = A u^2 + B u + C
+\]
+with two distinct real zeros, so its discriminant is strictly positive: $B^2 - 4 A C > 0$. Computing the three coefficients explicitly using $[x^r] p_1(x) = \frac{(r + k - 1)!}{r!} T(n, r + k - 1)$ and $[u^s] Q(u) = \frac{(s + m - 2)!}{s!} [u^{s + m - 2}] p_2(u) = \frac{(s + d - k - 1)!}{s!} [x^{2 - s}] p_1(x)$ gives
+\[
+\begin{gathered}
+  A = \frac{(d - k + 1)!}{2} (k - 1)! T(n, k - 1), \qquad B = (d - k)! k! T(n, k), \\
+  C = (d - k - 1)! \frac{(k + 1)!}{2} T(n, k + 1).
+\end{gathered}
+\]
+Substituting into $4 A C < B^2$ and multiplying both sides by $\bigl(\frac{d!}{k! (d - k)!}\bigr)^2$ yields
+\[
+  T(n, k - 1) T(n, k + 1) \binom{d}{k}^2 < T(n, k)^2 \binom{d}{k - 1} \binom{d}{k + 1},
+\]
+since $\frac{\binom{d}{k - 1} \binom{d}{k + 1}}{\binom{d}{k}^2} = \frac{k (d - k)}{(k + 1)(d - k + 1)} = \frac{4 A C / (T(n, k - 1) T(n, k + 1))}{B^2 / T(n, k)^2}$ cancels every factorial. Because $\frac{k}{k + 1} < 1$ and $\frac{d - k}{d - k + 1} < 1$ and $T(n, k) \ge 1$, we have $\binom{d}{k - 1} \binom{d}{k + 1} < \binom{d}{k}^2$, and dividing by $\binom{d}{k}^2 > 0$ gives strict log-concavity $T(n, k - 1) T(n, k + 1) < T(n, k)^2$ for all $1 \le k \le n - 2$.
+
+Finally, let $n \ge 1$ and choose $m \in \{0, 1, \ldots, n - 1\}$ maximizing $T(n, m)$ (since $T(n, n) = 0 < 1 \le T(n, j)$ for all $j < n$). If $T(n, j) > T(n, j + 1)$ for some $0 \le j \le n - 2$, then strict log-concavity gives $T(n, j + 1)^2 > T(n, j) T(n, j + 2) > T(n, j + 1) T(n, j + 2)$, hence $T(n, j + 1) > T(n, j + 2)$ (as $T(n, j + 1) > 0$), and by induction $T(n, j) > T(n, j + 1) > \ldots > T(n, n - 1) > T(n, n) = 0$. Therefore no descent can occur before $m$ (so $T(n, i) \le T(n, j)$ for $0 \le i \le j \le m$), and if $T(n, i) \ge T(n, i + 1)$ begins at $i = m$ (with equality impossible for $m < i + 1 < n$ since $T(n, i + 1)^2 > T(n, i) T(n, i + 2)$ implies $T(n, i + 1) > T(n, i + 2)$ whenever $T(n, i) \ge T(n, i + 1)$), we have $T(n, i) \ge T(n, j)$ for all $m \le i \le j \le n$.
+\end{proof}
+
+\section{Archimedean Laguerre--Cauchy and Meijer Borel--Euler--Gompertz Theory}
+
+We rely on the elementary gamma integral $\int_0^\infty e^{-t} t^j \, dt = \Gamma(j + 1) = j!$ for every $j \in \mathbb{N}$ and dominated differentiation under the integral sign on $(0, \infty)$. Note that for every $x > 0$ and $j \in \mathbb{N}$, since $1 + x t \ge 1$ on $t > 0$, the function $t \mapsto e^{-t} t^j (1 + x t)^{-1}$ is measurable and dominated by the integrable function $e^{-t} t^j$ on $(0, \infty)$; in particular, the Borel--Euler--Gompertz integral $F(x) = \int_0^\infty x e^{-t} (1 + x t)^{-1} \, dt$ and the Borel--Touchard integral $\int_0^\infty e^{-t} B_{n+1}(-t) (1 + x t)^{-1} \, dt$ converge absolutely for all $x > 0$.
+
+\begin{proof}[Proof of Theorem 1.4]
+\emph{(a)} Fix $n \ge 0$ and $y \in \mathbb{R}$. For every $r \ge 1$ and $t \in \mathbb{R}$, the geometric factorization gives $y^r - (-t)^r = (y + t) \sum_{j=0}^{r-1} y^{r - 1 - j} (-t)^j$. Since $S(n + 1, 0) = 0$, for every $t \in (0, \infty) \setminus \{-y\}$ (hence almost everywhere with respect to Lebesgue measure on $(0, \infty)$),
+\[
+  e^{-t} \frac{B_{n+1}(y) - B_{n+1}(-t)}{y + t} = \sum_{r=1}^{n+1} S(n + 1, r) \sum_{j=0}^{r-1} y^{r - 1 - j} (-1)^j e^{-t} t^j.
+\]
+Integrating term by term over $t \in (0, \infty)$ using $\int_0^\infty e^{-t} t^j \, dt = j!$ produces
+\[
+  \sum_{r=1}^{n+1} S(n + 1, r) \sum_{j=0}^{r-1} (-1)^j j! y^{r - 1 - j} = \sum_{m=0}^{n} y^m \sum_{j=0}^{n - m} (-1)^j j! S(n + 1, m + 1 + j),
+\]
+after grouping terms by $m = r - 1 - j \in \{0, \ldots, n\}$ (so $r = m + 1 + j$ with $0 \le j \le n - m$). By Theorem 1.1(b), the inner sum equals $T(n, n - m) = \widetilde{T}(n, m)$, so the entire sum equals $\sum_{m=0}^{n} \widetilde{T}(n, m) y^m = Q_n(y)$.
+
+\emph{(b)} Let $x > 0$ and apply (a) at $y = 1/x$. Note that $(y + t)^{-1} = x (1 + x t)^{-1}$ for all $t > 0$ (since $1 + x t > 0$), $Q_n(1/x) = x^{-n} R_n(x)$, and $B_{n+1}(1/x) = x^{-(n+1)} B^*_{n+1}(x)$. Thus
+\[
+\begin{aligned}
+x^{-n} R_n(x) &= \int_0^\infty \frac{x e^{-t} x^{-(n+1)} B^*_{n+1}(x)}{1 + x t} \, dt - \int_0^\infty \frac{x e^{-t} B_{n+1}(-t)}{1 + x t} \, dt \\
+  &= x^{-(n+1)} B^*_{n+1}(x) F(x) - x \int_0^\infty \frac{e^{-t} B_{n+1}(-t)}{1 + x t} \, dt.
+\end{aligned}
+\]
+Multiplying both sides by $x^{n+1}$ gives
+\[
+  x R_n(x) - B^*_{n+1}(x) F(x) = -x^{n+2} \int_0^\infty \frac{e^{-t} B_{n+1}(-t)}{1 + x t} \, dt.
+\]
+
+Next we establish the derivative of $F(x)$ on $(0, \infty)$: for every $x_0 > 0$,
+\[
+  F'(x_0) = \frac{x_0 - F(x_0)}{x_0^2}, \qquad \text{so} \qquad (\vartheta F)(x_0) = x_0 F'(x_0) = \frac{x_0 - F(x_0)}{x_0}.
+\]
+Indeed, write $F(x) = \int_0^\infty \Phi(x, t) \, dt$ with $\Phi(x, t) = x e^{-t} (1 + x t)^{-1}$. On the compact neighborhood $I = [x_0/2, 2 x_0]$ of $x_0$ in $(0, \infty)$, the partial derivative $\partial_x \Phi(x, t) = e^{-t} (1 + x t)^{-2}$ is uniformly bounded in absolute value by $e^{-t} \in L^1(0, \infty)$, so parametric differentiation gives $F'(x_0) = \int_0^\infty e^{-t} (1 + x_0 t)^{-2} \, dt$. Meanwhile, the function $g(t) = -e^{-t} (1 + x_0 t)^{-1}$ satisfies $g(0) = -1$, $\lim_{t \to +\infty} g(t) = 0$, and $g'(t) = e^{-t} (1 + x_0 t)^{-1} + x_0 e^{-t} (1 + x_0 t)^{-2}$, so integration by parts on $(0, \infty)$ yields
+\[
+  1 = 0 - g(0) = \int_0^\infty \frac{e^{-t}}{1 + x_0 t} \, dt + x_0 \int_0^\infty \frac{e^{-t}}{(1 + x_0 t)^2} \, dt = \frac{F(x_0)}{x_0} + x_0 F'(x_0),
+\]
+giving $F'(x_0) = (1 - F(x_0)/x_0)/x_0 = (x_0 - F(x_0))/x_0^2$.
+
+We now prove $\vartheta^{n+1} F(x) = (-1)^n \bigl(x R_n(x) - B^*_{n+1}(x) F(x)\bigr) x^{-(n+1)}$ for all $x > 0$ by induction on $n \ge 0$. For $n = 0$, $R_0(x) = 1$ and $B^*_1(x) = 1$, so the right-hand side is $(x - F(x))/x = (\vartheta F)(x)$. Assuming the formula for $n$, differentiate $h_n(x) = (-1)^n \bigl(x R_n(x) - B^*_{n+1}(x) F(x)\bigr) x^{-(n+1)}$ on $(0, \infty)$, substitute $F'(x) = (x - F(x))/x^2$, and multiply by $x$:
+\[
+\begin{aligned}
+(-1)^n x^{n+1} \bigl(x h_n'(x)\bigr)
+  &= x \Bigl(R_n(x) + x R_n'(x) - (B^*_{n+1})'(x) F(x) - B^*_{n+1}(x) \frac{x - F(x)}{x^2}\Bigr) \\
+  &\qquad - (n + 1)\bigl(x R_n(x) - B^*_{n+1}(x) F(x)\bigr) \\
+  &= -\frac{1}{x} \Bigl[x \bigl(n x R_n(x) - x^2 R_n'(x) + B^*_{n+1}(x)\bigr) \\
+  &\qquad - \bigl((n + 1) x B^*_{n+1}(x) - x^2 (B^*_{n+1})'(x) + B^*_{n+1}(x)\bigr) F(x)\Bigr].
+\end{aligned}
+\]
+By Theorem 1.1(c), $n x R_n(x) - x^2 R_n'(x) + B^*_{n+1}(x) = R_{n+1}(x)$. By the reciprocal form of $B_{n+2}(y) = y(B_{n+1}'(y) + B_{n+1}(y))$ (multiplying $y = 1/x$ by $x^{n+2}$), $(n + 1) x B^*_{n+1}(x) - x^2 (B^*_{n+1})'(x) + B^*_{n+1}(x) = B^*_{n+2}(x)$. Since $\vartheta^{n+1} F$ coincides with $h_n$ on the open set $(0, \infty)$ (hence on a neighborhood of each $x > 0$), $(\vartheta^{n+2} F)(x) = x h_n'(x) = h_{n+1}(x)$, closing the induction.
+
+\emph{(c)} Specialize the first identity of (b) to $x = 1 > 0$, where $R_n(1) = g_n$, $B^*_{n+1}(1) = \sum_{r=1}^{n+1} S(n + 1, r) = B_{n+1}$, and $F(1) = \delta$.
+\end{proof}
+
+\section{Mod-\texorpdfstring{$p$}{p} Euler--Gompertz Polynomials, Touchard Congruences, and Gould Period Collapse}
+
+Throughout this section, let $p$ be a prime, and recall $G_p(X) = \sum_{j=0}^{p-1} (-1)^j j! X^j \in \mathbb{Z}[X]$, $\delta_p = G_p(1) = \sum_{j=0}^{p-1} (-1)^j j! \in \mathbb{Z}$, and $c_p(n) = \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! \in \mathbb{Z}$. For polynomials $U, V \in \mathbb{Z}[X]$, we write $U \equiv V \pmod{p}$ to mean that $p$ divides every coefficient of $U - V$.
+
+\subsection{The Mod-\texorpdfstring{$p$}{p} Euler--Gompertz Avatar and Touchard Congruences}
+
+The algebraic engine replacing the integration-by-parts differential equation $-x^2 F'(x) - x F(x) = F(x) - x$ in characteristic $p$ is the exact finite differential identity for $G_p(X)$:
+
+\begin{lemma}[Truncated Euler--Gompertz differential equation]
+For every integer $p \ge 1$, in $\mathbb{Z}[X]$,
+\[
+  -X^2 G_p'(X) = (X + 1) G_p(X) - 1 + (-1)^p p! X^p.
+\]
+
+\end{lemma}
+\begin{proof}
+Differentiating $G_p(X) = \sum_{j=0}^{p-1} (-1)^j j! X^j$ yields
+\[
+\begin{aligned}
+  -X^2 G_p'(X) - X G_p(X)
+    &= -\sum_{j=0}^{p-1} (-1)^j (j + 1) j! X^{j+1} = \sum_{j=0}^{p-1} (-1)^{j+1} (j + 1)! X^{j+1} \\
+    &= \bigl(G_p(X) - 1\bigr) + (-1)^p p! X^p.
+\end{aligned}
+\]
+Adding $X G_p(X)$ gives the identity. In particular, $-X^2 G_p'(X) \equiv (X + 1) G_p(X) - 1 \pmod{p}$ because $p \mid p!$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.5(a)]
+Set
+\[
+  \mathcal{G}_n(X) = G_p(X) B^*_{n+1}(X) - \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! X^{n + p - m} \in \mathbb{Z}[X].
+\]
+We prove $R_n(X) \equiv \mathcal{G}_n(X) \pmod{p}$ by induction on $n \ge 0$. For $n = 0$, $R_0(X) = 1$, $B^*_1(X) = 1$, and re-indexing $m = p - j$ ($1 \le j \le p - 1$) shows $\sum_{m=1}^{p-1} (-1)^{p-m} (p - m)! X^{p-m} = \sum_{j=1}^{p-1} (-1)^j j! X^j = G_p(X) - 1$, so $\mathcal{G}_0(X) = 1 = R_0(X)$ identically in $\mathbb{Z}[X]$.
+
+Suppose $R_n(X) \equiv \mathcal{G}_n(X) \pmod{p}$. Writing $\mathcal{M}_n(U) = n X U - X^2 U'$, we have $\mathcal{M}_n(R_n - \mathcal{G}_n) \equiv 0 \pmod{p}$, and by Theorem 1.1(c), $R_{n+1}(X) = \mathcal{M}_n(R_n) + B^*_{n+1}(X)$. Applying the product rule, Lemma 5.1, and $B^*_{n+2}(X) = ((n + 1) X + 1) B^*_{n+1}(X) - X^2 (B^*_{n+1})'(X)$ gives
+\[
+\begin{aligned}
+\mathcal{M}_n\bigl(G_p B^*_{n+1}\bigr) + B^*_{n+1}
+  &= G_p \bigl(n X B^*_{n+1} - X^2 (B^*_{n+1})'\bigr) + \bigl(-X^2 G_p'\bigr) B^*_{n+1} + B^*_{n+1} \\
+  &= G_p \bigl(((n + 1) X + 1) B^*_{n+1} - X^2 (B^*_{n+1})'\bigr) + (-1)^p p! X^p B^*_{n+1} \\
+  &= G_p(X) B^*_{n+2}(X) + (-1)^p p! X^p B^*_{n+1}(X).
+\end{aligned}
+\]
+Meanwhile, on each tail monomial $X^{n + p - m}$ ($1 \le m \le p - 1$, so $n + p - m \ge 1$),
+\[
+  -\mathcal{M}_n(X^{n + p - m}) = \bigl(-n + (n + p - m)\bigr) X^{n + 1 + p - m} = (p - m) X^{n + 1 + p - m},
+\]
+so adding the $(n + 1)$-st tail leaves $p \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! X^{n + 1 + p - m} \equiv 0 \pmod{p}$. Since $p \mid p!$ as well, we obtain $\mathcal{M}_n(\mathcal{G}_n) + B^*_{n+1} \equiv \mathcal{G}_{n+1} \pmod{p}$, and therefore $R_{n+1} \equiv \mathcal{G}_{n+1} \pmod{p}$.
+\end{proof}
+
+To deduce the Touchard congruences for $Q_n(Y)$, recall first the standard polynomial Touchard congruence
+\[
+  B_{n+p}(Y) \equiv B_{n+1}(Y) + Y^p B_n(Y) \pmod{p} \qquad (n \ge 0).
+\]
+For completeness we record the self-contained proof formalized in \texttt{OeisA163940.lean}: from the falling-factorial identity $X^p = \sum_{r=0}^{p} S(p, r) \prod_{j=0}^{r-1} (X - j)$ and the congruence $\prod_{j=0}^{p-1} (X - j) \equiv X^p - X \pmod{p}$ (both sides monic of degree $p$ over $\mathbb{F}_p$ with the same $p$ simple roots $\mathbb{F}_p$), triangularity of the monic falling-factorial basis forces $p \mid S(p, r)$ for all $2 \le r \le p - 1$, while $S(p, 0) = 0$ and $S(p, 1) = S(p, p) = 1$; thus $B_p(Y) \equiv Y + Y^p = B_1(Y) + Y^p B_0(Y) \pmod{p}$, giving the base case $n = 0$. If $D_n = B_{n+p} - (B_{n+1} + Y^p B_n) \equiv 0 \pmod{p}$, then we have $D_{n+1} = Y(D_n' + D_n) + p Y^p B_n \equiv 0 \pmod{p}$ since $(Y^p)' = p Y^{p-1}$, closing the induction on $n$. In particular, setting $Y = 1$ gives Touchard's congruence $B_{n+p} \equiv B_{n+1} + B_n \pmod{p}$ \cite{Tou33}, and the Stirling recurrence gives $p \mid S(p + 1, r)$ for all $3 \le r \le p$ while $S(p + 1, 1) = 1$, $S(p + 1, 2) = 2^p - 1 \equiv 1 \pmod{p}$ (by Fermat's little theorem), and $S(p + 1, p + 1) = 1$.
+
+\begin{proof}[Proof of Theorem 1.5(b)]
+We first prove the inhomogeneous Touchard congruence
+\[
+  Q_{n+p}(Y) \equiv Q_{n+1}(Y) + Y^p Q_n(Y) + \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! Y^m \pmod{p}
+\]
+by induction on $n \ge 0$.
+
+\emph{Base case $n = 0$:} Since $Q_0(Y) = 1$ and $Q_1(Y) = Y$, we must show $Q_p(Y) \equiv Y + Y^p + \sum_{m=1}^{p-1} (-1)^{p-m} (p - m)! Y^m \pmod{p}$. Compare coefficients of $Y^m$:
+
+\begin{itemize}
+\item $m = 0$: $\widetilde{T}(p, 0) = 0$ and RHS has $[Y^0] = 0$.
+\item $m = p$: $\widetilde{T}(p, p) = T(p, 0) = 1$ and RHS has $[Y^p] = 1$.
+\item $m > p$: both coefficients vanish.
+\item $m = 1$: $\widetilde{T}(p, 1) = T(p, p - 1) = p \equiv 0 \pmod{p}$, whereas on the RHS we get $1 + (-1)^{p-1} (p - 1)! \equiv 0 \pmod{p}$ by Wilson's theorem (equivalently, from Theorem 1.1(b), $p = \widetilde{T}(p, 1) = \sum_{j=0}^{p-1} (-1)^j j! S(p + 1, 2 + j) = S(p + 1, 2) + \sum_{j=1}^{p-2} (-1)^j j! S(p + 1, 2 + j) + (-1)^{p-1} (p - 1)! \equiv 1 + 0 + (-1)^{p-1} (p - 1)! \pmod{p}$, proving Wilson's theorem along the way without any extra input).
+\item $2 \le m \le p - 1$: by Theorem 1.1(b), $\widetilde{T}(p, m) = \sum_{j=0}^{p-m} (-1)^j j! S(p + 1, m + 1 + j)$. Every term with $0 \le j \le p - m - 1$ satisfies $3 \le m + 1 + j \le p$, hence is divisible by $p$, while the final term $j = p - m$ is $(-1)^{p-m} (p - m)! S(p + 1, p + 1) = (-1)^{p-m} (p - m)!$, matching $[Y^m]$ on the RHS.
+\end{itemize}
+
+\emph{Inductive step $n \to n + 1$:} Let $D_n(Y) = Q_{n+p}(Y) - \bigl(Q_{n+1}(Y) + Y^p Q_n(Y) + S_n(Y)\bigr)$, where $S_n(Y) = \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! Y^m$ satisfies $Y S_n'(Y) = S_{n+1}(Y)$. Using Theorem 1.1(c),
+\[
+  D_{n+1}(Y) = Y D_n'(Y) + \bigl(B_{n+1+p}(Y) - B_{n+2}(Y) - Y^p B_{n+1}(Y)\bigr) + p Y^p Q_n(Y).
+\]
+All three summands vanish modulo $p$ (by the induction hypothesis $D_n \equiv 0 \pmod{p}$, the polynomial Touchard congruence at $n + 1$, and $p \mid p$), so $D_{n+1} \equiv 0 \pmod{p}$.
+
+For the prime-row factorial law, we already know $T(p, 0) = 1$, $T(p, p) = 0$, and $T(p, p - 1) = p$; for $1 \le k \le p - 2$, set $m = p - k \in \{2, \ldots, p - 1\}$ in the $n = 0$ congruence above to obtain $T(p, k) = \widetilde{T}(p, p - k) \equiv (-1)^k k! \pmod{p}$.
+
+For the homogeneous order-$(2p - 1)$ double Touchard congruence, by Fermat's little theorem $m^{p-1} \equiv 1 \pmod{p}$ for every $1 \le m \le p - 1$, so $m^{n + p - 1} \equiv m^n \pmod{p}$ and hence $S_{n + p - 1}(Y) \equiv S_n(Y) \pmod{p}$ for every $n \ge 0$. Subtracting the inhomogeneous Touchard congruence at $n$ from the one at $n + p - 1$ cancels the inhomogeneous tail completely and yields
+\[
+  \bigl(Q_{n+2p-1}(Y) - Q_{n+p}(Y) - Y^p Q_{n+p-1}(Y)\bigr) - \bigl(Q_{n+p}(Y) - Q_{n+1}(Y) - Y^p Q_n(Y)\bigr) \equiv 0 \pmod{p},
+\]
+which is $Q_{n+2p-1}(Y) - 2 Q_{n+p}(Y) - Y^p Q_{n+p-1}(Y) + Q_{n+1}(Y) + Y^p Q_n(Y) \equiv 0 \pmod{p}$.
+\end{proof}
+
+\subsection{Artin--Schreier Splitting, Vandermonde Non-Cancellation, and the Gould Period Dichotomy}
+
+Evaluating Theorem 1.5(a) at $X = 1$ immediately gives the Gould mod-$p$ decomposition
+\[
+  g_n = R_n(1) \equiv G_p(1) B^*_{n+1}(1) - \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)! = \delta_p B_{n+1} - c_p(n) \pmod{p}
+\]
+for every prime $p$ and every $n \ge 0$. Set $N_p = (p^p - 1)/(p - 1) = \sum_{j=0}^{p-1} p^j$. Three short lemmas supply all ingredients for the minimal-period dichotomy.
+
+\begin{lemma}[Bell period and coprimality; cf. \cite{Hal34,Wil45}]
+For every prime $p$, $B_{n + N_p} \equiv B_n \pmod{p}$ for all $n \ge 0$, and $\gcd(p - 1, N_p) = 1$.
+
+\end{lemma}
+\begin{proof}
+Work in the commutative $\mathbb{F}_p$-algebra $\mathcal{A} = \mathbb{F}_p[T] / (T^p - T - 1)$, and let $\alpha \in \mathcal{A}$ be the residue class of $T$, so $\alpha^p = \alpha + 1$ and $\alpha$ is invertible ($\alpha (\alpha^{p-1} - 1) = 1$). By Touchard's congruence $B_{n+p} \equiv B_{n+1} + B_n \pmod{p}$, the $\mathbb{F}_p$-linear functional $\Lambda : \mathcal{A} \to \mathbb{F}_p$ defined on the basis $\{1, \alpha, \ldots, \alpha^{p-1}\}$ by $\Lambda(\alpha^j) = B_j \bmod p$ satisfies $\Lambda(\alpha^n) = B_n \bmod p$ for \emph{all} $n \ge 0$: writing $f_n = \alpha^{n+p} - \alpha^{n+1} - \alpha^n = \alpha^n(\alpha^p - \alpha - 1) = 0$, induction on $n$ gives $\Lambda(\alpha^{n+p}) = \Lambda(\alpha^{n+1}) + \Lambda(\alpha^n) = (B_{n+1} + B_n) \bmod p = B_{n+p} \bmod p$. Now iterate the Frobenius endomorphism $u \mapsto u^p$ on $\alpha$: by induction on $j \ge 0$, $\alpha^{p^j} = \alpha + j$ in $\mathcal{A}$, so at $j = p$ we get $\alpha^{p^p} = \alpha + p = \alpha$ (in characteristic $p$). Multiplying across the geometric product gives
+\[
+  \alpha^{N_p} = \prod_{j=0}^{p-1} \alpha^{p^j} = \prod_{j=0}^{p-1} (\alpha + j) = \alpha^p - \alpha = 1
+\]
+in $\mathcal{A}$, because the two monic degree-$p$ polynomials $\prod_{j=0}^{p-1} (U + j)$ and $U^p - U$ coincide in $\mathbb{F}_p[U]$. Hence for every $n \ge 0$, $B_{n + N_p} \bmod p = \Lambda(\alpha^n \alpha^{N_p}) = \Lambda(\alpha^n) = B_n \bmod p$.
+
+For coprimality, since $p \equiv 1 \pmod{p - 1}$, we have $N_p = \sum_{j=0}^{p-1} p^j \equiv \sum_{j=0}^{p-1} 1 = p \equiv 1 \pmod{p - 1}$, so any common divisor of $p - 1$ and $N_p$ divides $1$.
+\end{proof}
+
+\begin{lemma}[Exact minimal period of the tail $c_p(n)$]
+For every prime $p$: (i) $c_p(n + p - 1) \equiv c_p(n) \pmod{p}$ for all $n \ge 0$; and (ii) if $L \ge 1$ satisfies $c_p(n + L) \equiv c_p(n) \pmod{p}$ for all $n \ge 0$, then $(p - 1) \mid L$.
+
+\end{lemma}
+\begin{proof}
+Part (i) is immediate from Fermat's little theorem $m^{p-1} \equiv 1 \pmod{p}$ for all $1 \le m \le p - 1$. For (ii), set $q = p - 1 \ge 1$ and reduce $c_p(n + L) - c_p(n) \equiv 0 \pmod{p}$ into $\mathbb{F}_p$ for $n = 0, 1, \ldots, q - 1$: writing $v_i = \overline{i + 1} \in \mathbb{F}_p$ and $w_i = (-1)^{p - (i+1)} \overline{(p - (i + 1))!} (v_i^L - 1) \in \mathbb{F}_p$ for $0 \le i < q$, we have
+\[
+  \sum_{i=0}^{q-1} w_i v_i^j = 0 \qquad (0 \le j < q).
+\]
+This states $w V = 0$, where $V = (v_i^j)_{0 \le i, j < q}$ is the $q \times q$ Vandermonde matrix over the field $\mathbb{F}_p$. Since $v_0, \ldots, v_{q-1}$ are the $q$ pairwise distinct nonzero elements of $\mathbb{F}_p$, $\det V = \prod_{0 \le i < j < q} (v_j - v_i) \ne 0$, so $w = 0$. For each $0 \le i < q$, we have $1 \le p - (i + 1) \le p - 1$, so $p \nmid (p - (i + 1))!$ and hence $(-1)^{p-(i+1)} \overline{(p - (i + 1))!} \ne 0$ in $\mathbb{F}_p$; therefore $v_i^L = 1$ for every $0 \le i < q$, meaning $u^L = 1$ for every $u \in \mathbb{F}_p^\times$. Because the finite multiplicative group $\mathbb{F}_p^\times$ is cyclic of order $p - 1$, picking a generator $u_0$ yields $(p - 1) = \mathrm{ord}(u_0) \mid L$.
+\end{proof}
+
+\begin{lemma}[Touchard annihilation filter]
+For every prime $p$, apply the Touchard difference operator $\mathcal{T}_p a_n = a_{n+p} - a_{n+1} - a_n$ to $g_n \equiv \delta_p B_{n+1} - c_p(n) \pmod{p}$. Then
+\[
+  \mathcal{T}_p g_n \equiv c_p(n) \pmod{p} \qquad (n \ge 0).
+\]
+
+\end{lemma}
+\begin{proof}
+By Touchard's congruence, $\mathcal{T}_p B_{n+1} = B_{n+1+p} - B_{n+2} - B_{n+1} \equiv 0 \pmod{p}$. Meanwhile, for each $1 \le m \le p - 1$, Fermat's little theorem $m^p \equiv m \pmod{p}$ gives $m^{n+p} - m^{n+1} - m^n = m^n (m^p - m - 1) \equiv -m^n \pmod{p}$, so $\mathcal{T}_p c_p(n) \equiv -c_p(n) \pmod{p}$. Therefore $\mathcal{T}_p g_n \equiv \delta_p \mathcal{T}_p B_{n+1} - \mathcal{T}_p c_p(n) \equiv c_p(n) \pmod{p}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.5(c)--(d)]
+Observe first that by standard Euclidean division, if a sequence $(a_n)_{n \ge 0}$ has any positive mod-$p$ period $L_0 \ge 1$, then the least positive mod-$p$ period $L \le L_0$ divides every mod-$p$ period $M$ (writing $M = L q + r$ with $0 \le r < L$, we have $a_{n+r} \equiv a_{n + r + L q} = a_{n+M} \equiv a_n \pmod{p}$, forcing $r = 0$). In particular, by Lemma 5.2, $(B_n)_{n \ge 0}$ has a unique minimal mod-$p$ period $L_B(p) \ge 1$ satisfying $L_B(p) \mid N_p$, and since $\gcd(p - 1, N_p) = 1$, we have $\gcd(p - 1, L_B(p)) = 1$.
+
+Now let $M \ge 1$ be \emph{any} mod-$p$ period of $(g_n)_{n \ge 0}$. Then for every $n \ge 0$, applying Lemma 5.4 at $n + M$ and $n$ gives
+\[
+  c_p(n + M) \equiv \mathcal{T}_p g_{n+M} \equiv \mathcal{T}_p g_n \equiv c_p(n) \pmod{p}.
+\]
+By Lemma 5.3(ii), $(p - 1) \mid M$. Returning to $g_{n+M} - g_n \equiv \delta_p (B_{n+1+M} - B_{n+1}) - (c_p(n + M) - c_p(n)) \equiv 0 \pmod{p}$, we also deduce $\delta_p (B_{n+1+M} - B_{n+1}) \equiv 0 \pmod{p}$ for every $n \ge 0$.
+
+\begin{itemize}
+\item \emph{Collapse regime $p \mid \delta_p$:} Here $g_n \equiv -c_p(n) \pmod{p}$, so $p - 1 \ge 1$ is a mod-$p$ period of $(g_n)$ by Lemma 5.3(i), and we just showed $(p - 1) \mid M$ for every mod-$p$ period $M$. Hence $\mathrm{per}_p(g) = p - 1$.
+\item \emph{Generic regime $p \nmid \delta_p$:} Set $L = (p - 1) L_B(p) \ge 1$. Since $(p - 1) \mid L$ and $L_B(p) \mid L$, both $c_p(n + L) \equiv c_p(n) \pmod{p}$ and $B_{n+1+L} \equiv B_{n+1} \pmod{p}$ hold for all $n \ge 0$, so $g_{n+L} \equiv g_n \pmod{p}$. Conversely, if $M \ge 1$ is any mod-$p$ period of $(g_n)$, then $(p - 1) \mid M$ and $p \mid \delta_p (B_{n+1+M} - B_{n+1})$ for all $n \ge 0$. Since $p$ is prime and $p \nmid \delta_p$, we get $B_{k+M} \equiv B_k \pmod{p}$ for all $k \ge 1$; and for $k = 0$, Touchard's congruence reconstructs the $k = 0$ value via $B_M \equiv B_{M+p} - B_{M+1} \equiv B_p - B_1 \equiv B_0 \pmod{p}$ (as $p, 1 \ge 1$). Thus $M$ is a full mod-$p$ period of $(B_k)_{k \ge 0}$, so $L_B(p) \mid M$. Because $\gcd(p - 1, L_B(p)) = 1$, it follows that $(p - 1) L_B(p) \mid M$. Hence $\mathrm{per}_p(g) = (p - 1) L_B(p)$, proving (c).
+\end{itemize}
+
+For (d), note that $(p - 1) N_p = p^p - 1$. In both branches of (c), $\mathrm{per}_p(g)$ divides $(p - 1) N_p = p^p - 1$ (trivially when $\mathrm{per}_p(g) = p - 1$, and via $L_B(p) \mid N_p$ when $\mathrm{per}_p(g) = (p - 1) L_B(p)$), so $g_{n + p^p - 1} \equiv g_n \pmod{p}$ for every prime $p$ and every $n \ge 0$. If $N_p$ were a mod-$p$ period of $(g_n)$, then $(p - 1) \mid \mathrm{per}_p(g) \mid N_p$, so $(p - 1) \mid \gcd(p - 1, N_p) = 1$ (Lemma 5.2), forcing $p = 2$; hence $N_p$ is never a mod-$p$ period of $(g_n)$ for any odd prime $p$.
+
+Finally, we compute $\delta_p \bmod p$ directly at the first primes:
+
+\begin{itemize}
+\item $p = 2$: $\delta_2 = 1 - 1 = 0 \equiv 0 \pmod{2}$, so $\mathrm{per}_2(g) = 2 - 1 = 1$ (indeed every $g_n$ is odd).
+\item $p = 3$: $\delta_3 = 1 - 1 + 2 = 2 \not\equiv 0 \pmod{3}$. By (c), $\mathrm{per}_3(g) = 2 L_B(3)$ where $L_B(3) \mid N_3 = (27 - 1)/2 = 13$. Since $13$ is prime and $L_B(3) \ne 1$ (as $B_1 = 1 \not\equiv 2 = B_2 \pmod{3}$), we have $L_B(3) = 13$ and $\mathrm{per}_3(g) = 2 \cdot 13 = 26$.
+\item $p = 5$: $\delta_5 = 1 - 1 + 2 - 6 + 24 = 20 \equiv 0 \pmod{5}$, so $\mathrm{per}_5(g) = 5 - 1 = 4$.
+\item $p = 13$: reducing the recurrence $s_{j+1} \equiv s_j + t_j$, $t_{j+1} \equiv -(j + 1) t_j \pmod{13}$ from $(s_0, t_0) = (0, 1)$ gives $\delta_{13} \equiv 0 \pmod{13}$, so $\mathrm{per}_{13}(g) = 13 - 1 = 12$ (collapsing by a factor of $L_B(13) \mid N_{13} = 25239592216021$).
+\item $p = 37$: the same modular recurrence gives $\delta_{37} \equiv 0 \pmod{37}$, so $\mathrm{per}_{37}(g) = 37 - 1 = 36$ (collapsing from $(p^p - 1) > 10^{57}$ down to $36$).
+\end{itemize}
+\end{proof}
+
+Table 3 displays the dichotomy across $p \in \{2, 3, 5, 7, 11, 13, 37\}$, showing the period collapse at the A064384 primes $2, 5, 13, 37$ alongside the full $(p - 1) L_B(p)$ regime at $p = 3, 7, 11$.
+
+\begin{table}[ht]
+\centering
+\caption{Prime minimal periods $\mathrm{per}_p(g)$ of $(g_n \bmod p)$ (Theorem~1.5(c)--(d)), showing the collapse $\mathrm{per}_p(g) = p - 1$ at the alternating-factorial primes $p \in \{2, 5, 13, 37\}$ (OEIS A064384 \cite{Buz01}, cf.~\cite{SS10}; the next known collapse prime is $p = 463$, with $\mathrm{per}_{463}(g) = 462$). For $p \in \{2, 3, 5, 13, 37\}$, $\mathrm{per}_p(g)$ is verified in \texttt{OeisA163940.lean}; for $p \in \{7, 11\}$, the classical values $L_B(7) = N_7 = 137257$ and $L_B(11) = N_{11} = 28531167061$ \cite{Wil45} are included for comparison.}\label{tab:periods}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrlrl@{}}
+\toprule
+$p$ & $\delta_p \bmod p$ & Regime & $\mathrm{per}_p(g)$ & $(g_0, g_1, \ldots, g_{11}) \bmod p$ \\
+\midrule
+$2$ & $0$ & collapse & $1$ & $(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)$ \\
+$3$ & $2$ & full ($2 \cdot 13$) & $26$ & $(1, 1, 0, 0, 1, 1, 1, 0, 2, 2, 2, 2)$ \\
+$5$ & $0$ & collapse & $4$ & $(1, 1, 3, 4, 1, 1, 3, 4, 1, 1, 3, 4)$ \\
+$7$ & $4$ & full ($6 \cdot 137257$) & $823542$ & $(1, 1, 3, 2, 3, 2, 5, 5, 4, 1, 0, 0)$ \\
+$11$ & $5$ & full ($10 \cdot 28531167061$) & $285311670610$ & $(1, 1, 3, 9, 9, 0, 6, 5, 5, 4, 6, 6)$ \\
+$13$ & $0$ & collapse & $12$ & $(1, 1, 3, 9, 5, 4, 3, 12, 1, 1, 12, 12)$ \\
+$37$ & $0$ & collapse & $36$ & $(1, 1, 3, 9, 31, 10, 5, 27, 31, 8, 31, 25)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification and Formalization in Lean 4}
+
+Every definition, auxiliary lemma, and theorem of this paper is formalized and
+mechanically verified in Lean~4 with Mathlib in the standalone module
+\texttt{OeisA163940.lean} (6,242 lines, namespace \texttt{OeisA163940}),
+built over 6 public and 8 private Mathlib imports and comprising 21 public
+definitions, 1 public decidability instance, 38 exported theorems, and 100
+private helper declarations. All exported theorems compile without warnings
+under the default heartbeat limit and depend solely on Lean's three standard
+foundational axioms (\leandecl{propext}, \leandecl{Classical.choice}, and
+\leandecl{Quot.sound}), with zero unproved goals, zero custom axioms, zero
+reflection or kernel-decision tactics, and zero tactic blocks in any public
+definition, instance, or theorem signature. Tables~\ref{tab:defs}
+and~\ref{tab:thms} record all 60 public declarations in strictly ascending
+source order.
+
+\begin{table}[ht]
+\centering
+\caption{Public definitions and instance in \texttt{OeisA163940.lean}
+(namespace \texttt{OeisA163940}).}\label{tab:defs}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Declaration & Line & Mathematical object \\
+\midrule
+\leandecl{colDenom} & \texttt{\#L74} & Column generating-function denominator $D_p(X) \in \mathbb{Z}[[X]]$ \\
+\leandecl{IsMeijerTriangle} & \texttt{\#L82} & Meijer column OGF specification for $T : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ \\
+\leandecl{revT} & \texttt{\#L89} & Reversed Meijer triangle $\widetilde{T}(n, m)$ \\
+\leandecl{T} & \texttt{\#L96} & Meijer triangle $T(n, k)$ (OEIS A163940) \\
+\leandecl{gould} & \texttt{\#L100} & Gould row-sum sequence $g_n = \sum_{k=0}^n T(n, k)$ (OEIS A040027) \\
+\leandecl{bell} & \texttt{\#L104} & Bell numbers $B_n = \sum_{m=0}^n S(n, m)$ (OEIS A000110) \\
+\leandecl{HasSingletonLastBlock} & \texttt{\#L110} & Singleton-last-block predicate on finite set partitions \\
+\leandecl{instDecidableHasSingletonLastBlock} & \texttt{\#L113} & Decidability instance for \leandecl{HasSingletonLastBlock} \\
+\leandecl{rowPoly} & \texttt{\#L1168} & Row polynomial $R_n(X) = \sum_{k=0}^n T(n, k) X^k \in \mathbb{Z}[X]$ \\
+\leandecl{revRowPoly} & \texttt{\#L1172} & Reversed row polynomial $Q_n(Y) = \sum_{m=0}^n T(n, n - m) Y^m$ \\
+\leandecl{touchardPoly} & \texttt{\#L1176} & Touchard polynomial $B_n(Y) = \sum_{m=0}^n S(n, m) Y^m$ \\
+\leandecl{recipStirlingPoly} & \texttt{\#L1181} & Reciprocal Touchard polynomial $B^*_n(X)$ \\
+\leandecl{IsOrderedNegRoots} & \texttt{\#L1667} & Specification of $d$ strictly ordered negative real zeros \\
+\leandecl{pascalPencil} & \texttt{\#L1676} & Two-index Pascal pencil $P_{N, r}(y; s) \in \mathbb{R}[y]$ \\
+\leandecl{eulerGompertzFn} & \texttt{\#L4380} & Borel--Euler--Gompertz function $F(x) = \int_0^\infty x e^{-t}(1+xt)^{-1}\,dt$ \\
+\leandecl{gompertzConst} & \texttt{\#L4384} & Euler--Gompertz constant $\delta = F(1)$ (OEIS A073003) \\
+\leandecl{thetaIter} & \texttt{\#L4388} & Iterated Euler differential operator $\vartheta^m = (x\,d/dx)^m$ \\
+\leandecl{padicGompertzPoly} & \texttt{\#L4885} & Truncated Euler--Gompertz polynomial $G_p(X) = \sum_{j=0}^{p-1} (-1)^j j! X^j$ \\
+\leandecl{altFactSum} & \texttt{\#L4890} & Alternating factorial sum $\delta_p = \sum_{j=0}^{p-1} (-1)^j j!$ \\
+\leandecl{gouldTail} & \texttt{\#L4895} & Fermat-periodic tail $c_p(n) = \sum_{m=1}^{p-1} (-1)^{p-m} m^n (p - m)!$ \\
+\leandecl{IsModPeriod} & \texttt{\#L4899} & Positive mod-$p$ period predicate $a_{n+L} \equiv a_n \pmod{p}$ \\
+\leandecl{IsMinModPeriod} & \texttt{\#L4903} & Minimal (divisibility-least) positive mod-$p$ period predicate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exported theorems in \texttt{OeisA163940.lean} (namespace
+\texttt{OeisA163940}).}\label{tab:thms}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Declaration & Line & Result \\
+\midrule
+\leandecl{isMeijerTriangle_T} & \texttt{\#L254} & $T$ satisfies \leandecl{IsMeijerTriangle} (Prop.~2.1) \\
+\leandecl{eq_T_of_isMeijerTriangle} & \texttt{\#L290} & Uniqueness of the Meijer triangle (Prop.~2.1) \\
+\leandecl{existsUnique_isMeijerTriangle} & \texttt{\#L336} & Unique existence $\exists! T$, \leandecl{IsMeijerTriangle} $T$ (Thm.~1.1) \\
+\leandecl{T_conv_stirlingSecond} & \texttt{\#L367} & Nonnegative Stirling convolution formula (Prop.~2.1) \\
+\leandecl{T_boundary_and_pos} & \texttt{\#L374} & Boundary values and $T(n, k) \ge 1$ for $k < n$ (Prop.~2.1) \\
+\leandecl{T_initial_rows} & \texttt{\#L400} & Certified initial rows and Gould values (Table~\ref{tab:rows}) \\
+\leandecl{card_singletonLastBlock_partitions} & \texttt{\#L1015} & Refined partition count equals $T(n, k)$ (Thm.~1.1(a)) \\
+\leandecl{card_all_singletonLastBlock_partitions} & \texttt{\#L1024} & Total singleton-last count $= g_n$ (Thm.~1.1(a)) \\
+\leandecl{bala_explicit_stirling} & \texttt{\#L1127} & Bala's first conjecture (Thm.~1.1(b), Prop.~2.3) \\
+\leandecl{T_eq_shifted_stirling_sum} & \texttt{\#L1138} & Shifted Stirling-factorial sum (Thm.~1.1(b), Prop.~2.3) \\
+\leandecl{revRowPoly_diff_recurrence} & \texttt{\#L1227} & $Q_{n+1}(Y) = Y Q_n'(Y) + B_{n+1}(Y)$ (Thm.~1.1(c)) \\
+\leandecl{rowPoly_meijer_diff_recurrence} & \texttt{\#L1253} & $R_{n+1}(X) = nXR_n - X^2 R_n' + B^*_{n+1}$ (Thm.~1.1(c)) \\
+\leandecl{bala_rowPoly_recurrence} & \texttt{\#L1402} & Bala's second conjecture (Thm.~1.1(d), Prop.~2.5) \\
+\leandecl{gould_binomial_recurrence} & \texttt{\#L1490} & Gould recurrence $g_n = \sum_{k=0}^{n-1} \binom{n}{k+1} g_k$ (Thm.~1.1(d)) \\
+\leandecl{dragovich_misic_inverse_recurrence} & \texttt{\#L1525} & Inverse binomial recurrence (Prop.~2.6, cf.~\cite{DM14}) \\
+\leandecl{pascalPencil_real_rooted} & \texttt{\#L2415} & Real-rootedness and separability of $P_{N,r}(y;s)$ (Thm.~1.2(a)) \\
+\leandecl{rowPoly_ordered_neg_roots} & \texttt{\#L2672} & Ordered negative zeros $r_{n,i} < 0$ of $R_n$ (Thm.~1.2(b)) \\
+\leandecl{bala_rowPoly_only_real_zeros} & \texttt{\#L2720} & Bala's third conjecture: all zeros of $R_n$ real (Thm.~1.2(b)) \\
+\leandecl{rowPoly_splits_and_simple_neg_roots} & \texttt{\#L2745} & Splitting, separability, and $\deg R_n = n - 1$ (Thm.~1.2(b)) \\
+\leandecl{rowPoly_consecutive_strict_interlacing} & \texttt{\#L2782} & $r_{n+1,i} < r_{n,i} < r_{n+1,i+1}$ interlacing (Thm.~1.2(c)) \\
+\leandecl{recipStirlingPoly_ordered_neg_roots} & \texttt{\#L2873} & Ordered negative zeros $b^*_{n,i} < 0$ of $B^*_n$ (Thm.~1.3(a)) \\
+\leandecl{rowPoly_touchard_two_sided_sandwich} & \texttt{\#L3896} & $b^*_{n+1,i} < b^*_{n,i} < r_{n,i} < b^*_{n+1,i+1}$ (Thm.~1.3(a)) \\
+\leandecl{T_newton_ultra_log_concave} & \texttt{\#L4212} & Strict Newton ultra-log-concavity of rows (Thm.~1.3(b)) \\
+\leandecl{T_strict_log_concave_and_unimodal} & \texttt{\#L4277} & Strict log-concavity and row unimodality (Thm.~1.3(b)) \\
+\leandecl{revRowPoly_laguerre_cauchy_integral} & \texttt{\#L4434} & Laguerre--Cauchy integral for $Q_n(y)$ (Thm.~1.4(a)) \\
+\leandecl{meijer_borel_euler_gompertz_identity} & \texttt{\#L4590} & Meijer Borel--Euler--Gompertz integral (Thm.~1.4(b)) \\
+\leandecl{meijer_theta_iter_eulerGompertzFn} & \texttt{\#L4790} & Iterated operator $\vartheta^{n+1} F(x)$ formula (Thm.~1.4(b)) \\
+\leandecl{gould_gompertz_bell_identity} & \texttt{\#L4858} & Gould--Bell--Gompertz identity at $x = 1$ (Thm.~1.4(c)) \\
+\leandecl{rowPoly_mod_prime_gompertz} & \texttt{\#L4946} & Mod-$p$ Euler--Gompertz identity for $R_n(X)$ (Thm.~1.5(a)) \\
+\leandecl{revRowPoly_touchard_congruence} & \texttt{\#L5276} & Inhomogeneous Touchard congruence for $Q_{n+p}$ (Thm.~1.5(b)) \\
+\leandecl{T_prime_row_congruence} & \texttt{\#L5422} & $T(p, k) \equiv (-1)^k k! \pmod{p}$, $1 \le k \le p - 2$ (Thm.~1.5(b)) \\
+\leandecl{revRowPoly_double_touchard_congruence} & \texttt{\#L5473} & Order-$(2p - 1)$ double Touchard congruence (Thm.~1.5(b)) \\
+\leandecl{gould_mod_prime_decomposition} & \texttt{\#L5537} & $g_n \equiv \delta_p B_{n+1} - c_p(n) \pmod{p}$ (Thm.~1.5(c)) \\
+\leandecl{gould_min_period_dichotomy} & \texttt{\#L5942} & Minimal-period collapse dichotomy for $(g_n \bmod p)$ (Thm.~1.5(c)) \\
+\leandecl{gould_pure_period_prime_self_pow} & \texttt{\#L6089} & Pure $(p^p - 1)$-periodicity of $(g_n \bmod p)$ (Thm.~1.5(d)) \\
+\leandecl{gould_not_bell_periodic_of_odd_prime} & \texttt{\#L6113} & Non-periodicity at $N_p$ for odd primes $p$ (Thm.~1.5(d)) \\
+\leandecl{gould_period_collapse_examples} & \texttt{\#L6156} & Exact $\mathrm{per}_p(g)$ for $p \in \{2, 3, 5, 13, 37\}$ (Thm.~1.5(d)) \\
+\leandecl{oeis_a163940} & \texttt{\#L6214} & Existence and all three conjectures of Bala on A163940 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{22}
+
+\bibitem{ABB14}
+Walaa Asakly, Aubrey Blecher, Charlotte Brennan, Arnold Knopfmacher, Toufik
+Mansour, and Stephan Wagner, \emph{Set partition asymptotics and a conjecture
+of Gould and Quaintance}, J. Math. Anal. Appl. \textbf{416} (2014), no.~2,
+672--682. \url{https://doi.org/10.1016/j.jmaa.2014.02.061}
+
+\bibitem{BR26}
+Jean-Luc Baril and Jose L. Ramirez, \emph{Some distributions on increasing and
+flattened permutations}, Aequationes Math. \textbf{100} (2026), no.~2,
+Art.~29. \url{https://doi.org/10.1007/s00010-026-01275-9}
+
+\bibitem{BB04}
+Daniel Barsky and Benali Benzaghou, \emph{Nombres de Bell et somme de
+factorielles}, J. Theor. Nombres Bordeaux \textbf{16} (2004), no.~1, 1--17.
+\url{https://doi.org/10.5802/jtnb.432}
+
+\bibitem{BM16}
+Miklos Bona and Istvan Mezo, \emph{Real zeros and partitions without singleton
+blocks}, European J. Combin. \textbf{51} (2016), 500--510.
+\url{https://doi.org/10.1016/j.ejc.2015.07.021}
+
+\bibitem{Buz01}
+Kevin Buzzard, \emph{Sequence A064384: Primes $p$ such that $p$ divides
+$0! - 1! + 2! - 3! + \ldots + (-1)^{p-1}(p - 1)!$}, The On-Line Encyclopedia
+of Integer Sequences, September 28, 2001. \url{https://oeis.org/A064384}
+
+\bibitem{Dra18}
+Branko Dragovich, \emph{On summation of $p$-adic series}, in Advances in
+Ultrametric Analysis, Contemp. Math., vol.~704, Amer. Math. Soc., Providence,
+RI, 2018, pp.~127--138. \url{https://doi.org/10.1090/conm/704/14164}
+
+\bibitem{DKM17}
+Branko Dragovich, Andrei Khrennikov, and Natasa Misic, \emph{Summation of
+$p$-adic functional series in integer points}, Filomat \textbf{31} (2017),
+no.~5, 1339--1347. \url{https://doi.org/10.2298/FIL1705339D}
+
+\bibitem{DM14}
+B. Dragovich and N. Z. Misic, \emph{$p$-Adic invariant summation of some
+$p$-adic functional series}, $p$-Adic Numbers Ultrametric Anal. Appl.
+\textbf{6} (2014), no.~4, 275--283.
+\url{https://doi.org/10.1134/S2070046614040025}
+
+\bibitem{Gou99}
+Henry Gould, \emph{Sequence A040027: The Gould numbers}, The On-Line
+Encyclopedia of Integer Sequences, December 11, 1999.
+\url{https://oeis.org/A040027}
+
+\bibitem{GQ07}
+H. W. Gould and Jocelyn Quaintance, \emph{A linear binomial recurrence and the
+Bell numbers and polynomials}, Appl. Anal. Discrete Math. \textbf{1} (2007),
+no.~2, 371--385. \url{https://doi.org/10.2298/AADM0702371G}
+
+\bibitem{Hal34}
+Marshall Hall, \emph{Arithmetic properties of a partition function}, Bull.
+Amer. Math. Soc. \textbf{40} (1934), no.~5, 387.
+
+\bibitem{Har49}
+G. H. Hardy, \emph{Divergent Series}, Clarendon Press, Oxford, 1949.
+
+\bibitem{Har67}
+L. H. Harper, \emph{Stirling behavior is asymptotically normal}, Ann. Math.
+Statist. \textbf{38} (1967), no.~2, 410--414.
+\url{https://doi.org/10.1214/aoms/1177698956}
+
+\bibitem{Lag13}
+Jeffrey C. Lagarias, \emph{Euler's constant: Euler's work and modern
+developments}, Bull. Amer. Math. Soc. (N.S.) \textbf{50} (2013), no.~4,
+527--628. \url{https://doi.org/10.1090/S0273-0979-2013-01423-X}
+
+\bibitem{LW07}
+Lily L. Liu and Yi Wang, \emph{A unified approach to polynomial sequences with
+only real zeros}, Adv. in Appl. Math. \textbf{38} (2007), no.~4, 542--560.
+\url{https://doi.org/10.1016/j.aam.2006.02.003}
+
+\bibitem{MMY26}
+Toshiki Matsusaka, Taichi Miyazaki, and Shunta Yara, \emph{On finite analogues
+of Dobinski's formula and of Euler's constant via Gregory polynomials},
+preprint, 2026, arXiv:2604.01578 [math.NT].
+\url{https://doi.org/10.48550/arXiv.2604.01578}
+
+\bibitem{Mei09}
+Johannes W. Meijer, \emph{Sequence A163940: Triangle related to the divergent
+series \texttt{1\string^m*1! - 2\string^m*2! + 3\string^m*3! - 4\string^m*4! +
+...} for \texttt{m >= -1.}}, The On-Line Encyclopedia of Integer Sequences,
+August 13, 2009. \url{https://oeis.org/A163940}
+
+\bibitem{MS04}
+M. Ram Murty and Sarah Sumner, \emph{On the $p$-adic series
+$\sum_{n=1}^{\infty} n^k \cdot n!$}, in Number Theory, CRM Proc. Lecture Notes,
+vol.~36, Amer. Math. Soc., Providence, RI, 2004, pp.~219--227.
+\url{https://doi.org/10.1090/crmp/036/17}
+
+\bibitem{Pow26}
+Michael R. Powers, \emph{Unbounded oscillation of Euler-Gompertz Diophantine
+errors from Bell and Gould numbers}, preprint, 2026, arXiv:2606.20721
+[math.NT]. \url{https://doi.org/10.48550/arXiv.2606.20721}
+
+\bibitem{SS10}
+Jonathan Sondow and Kyle Schalm, \emph{Which partial sums of the Taylor series
+for $e$ are convergents to $e$? (and a link to the primes $2, 5, 13, 37, 463$).
+Part~II}, in Gems in Experimental Mathematics, Contemp. Math., vol.~517, Amer.
+Math. Soc., Providence, RI, 2010, pp.~349--363.
+\url{https://doi.org/10.1090/conm/517/10152}
+
+\bibitem{Tou33}
+Jacques Touchard, \emph{Proprietes arithmetiques de certains nombres
+recurrents}, Ann. Soc. Sci. Bruxelles Ser.~A \textbf{53} (1933), 21--31.
+
+\bibitem{Wil45}
+G. T. Williams, \emph{Numbers generated by the function $e^{e^x - 1}$}, Amer.
+Math. Monthly \textbf{52} (1945), no.~6, 323--327.
+\url{https://doi.org/10.2307/2305292}
+
+\end{thebibliography}
+
+\end{document}

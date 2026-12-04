@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Peter Bala's Conjectures, Two-Sided Touchard-Bell Interlacing, and Euler-Gompertz Arithmetic for the Meijer Triangle OEIS A163940"
+  description: >-
+    Complete, self-contained Lean 4 resolution of all three conjectures posed
+    by Peter Bala (July 23, 2013) on the Meijer triangle OEIS A163940
+    (introduced by Johannes W. Meijer on August 13, 2009), together with a
+    combinatorial, root-geometric, Borel-Euler-Gompertz, and mod-p arithmetic
+    theory of A163940 and its Gould-number row sums (OEIS A040027) and the
+    companion AMS LaTeX paper in paper/oeis_a163940.tex. Defining T(n, k) by
+    Meijer's right-hand column ordinary generating functions 1 / colDenom p in
+    Z[[X]], we prove existence and uniqueness, the bijection with set
+    partitions of {1, ..., n + 1} into n - k + 1 blocks whose block of largest
+    minimum element is a singleton, Bala's explicit alternating-factorial
+    Stirling formula and the shifted Stirling sum, differential laws and Bala's
+    row-polynomial binomial recurrence (with the Gould recurrence and the
+    Dragovich-Misic inverse recurrence), strict nodal real-rootedness of the
+    two-index Pascal pencil P_{N, r}(y; s) for s >= 0, simple negative real
+    zeros of R_n(x) (Bala's third conjecture), strict consecutive interlacing,
+    the two-sided Touchard-Bell interlacing sandwich
+    b*_{n+1, i} < b*_{n, i} < r_{n, i} < b*_{n+1, i+1} < 0, strict Newton
+    ultra-log-concavity, strict log-concavity, and unimodality, the
+    Laguerre-Cauchy and Meijer Borel-Euler-Gompertz integral and iterated
+    Euler-operator identities (yielding the Gould-Bell-Gompertz formula), the
+    mod-p Euler-Gompertz polynomial avatar, inhomogeneous and homogeneous
+    order-(2p - 1) Touchard congruences, the prime-row factorial law
+    T(p, k) == (-1)^k * k! (mod p) for 1 <= k <= p - 2, and the exact
+    minimal-period dichotomy for (g_n mod p): period p - 1 iff p divides
+    sum_{j=0}^{p-1} (-1)^j * j! (OEIS A064384 primes 2, 5, 13, 37, ...), and
+    (p - 1) * L_B(p) with gcd(p - 1, L_B(p)) = 1 otherwise, plus universal
+    (p^p - 1)-periodicity, odd-prime non-Bell-periodicity, and exact minimal
+    periods 1, 26, 4, 12, 36 at p = 2, 3, 5, 13, 37.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05A18", "11B73", "11B50", "26C10", "33B20"]
+
+sources:
+  - title: "Peter Bala's Conjectures, Two-Sided Touchard-Bell Interlacing, and Euler-Gompertz Arithmetic for the Meijer Triangle OEIS A163940"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/oeis_a163940.tex"
+    relationship: "other"
+    note: "Original unconditional proof of all three conjectures of Peter Bala (July 23, 2013) on the Meijer triangle OEIS A163940 (Johannes W. Meijer, August 13, 2009), together with the singleton-last-block set-partition refinement, Pascal-pencil real-rootedness, strict consecutive interlacing, two-sided Touchard-Bell interlacing sandwich, strict Newton ultra-log-concavity, Laguerre-Cauchy and Meijer Borel-Euler-Gompertz representations, mod-p Euler-Gompertz and Touchard congruences, and the exact minimal-period collapse dichotomy for the Gould numbers OEIS A040027 at the alternating-factorial primes OEIS A064384; formalized in OeisA163940.lean with AMS paper paper/oeis_a163940.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "OEIS A163940: Triangle related to the divergent series 1^m*1! - 2^m*2! + 3^m*3! - 4^m*4! + ... for m >= -1."
+    authors:
+      - "Johannes W. Meijer"
+    type: "website"
+    location: "https://oeis.org/A163940"
+    relationship: "background"
+    note: "Source OEIS sequence A163940 (authored by Johannes W. Meijer, August 13, 2009, published June 1, 2010, revision 29 of March 12, 2026, offset 0), recording the defining right-hand column ordinary generating functions and the three-part conjecture posted by Peter Bala on July 23, 2013 (explicit alternating-factorial Stirling formula, row-polynomial binomial recurrence, and reality of all zeros of the row polynomials), together with cross-referenced sequences OEIS A040027 (Henry Gould) and OEIS A064384 (Kevin Buzzard, September 28, 2001)."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained proof in OeisA163940.lean (6,242 lines, 6 public
+    and 8 private Mathlib imports, 21 public definitions, 1 public decidability
+    instance, and 38 exported theorems) proving existence and uniqueness of the
+    Meijer triangle OEIS A163940, all three conjectures of Peter Bala (July 23,
+    2013), singleton-last-block partition enumeration, Pascal-pencil
+    real-rootedness, consecutive interlacing, two-sided Touchard-Bell root
+    sandwich, strict Newton ultra-log-concavity and unimodality, Archimedean
+    Laguerre-Cauchy and Meijer Borel-Euler-Gompertz formulas, mod-p
+    Euler-Gompertz and Touchard congruences, prime-row factorial residues, and
+    the exact minimal-period collapse dichotomy for the Gould numbers modulo
+    every prime p.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 90 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from OEIS A163940 (Johannes W. Meijer, August 13, 2009; conjectures of Peter Bala, July 23, 2013); formalized directly over Mathlib without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the Pascal-pencil interlacing and two-sided Touchard-Bell sandwich proofs, the singleton-last-block partition bijection, the Borel-Euler-Gompertz integral identities, and the mod-p Touchard and Gould minimal-period dichotomy, wrote OeisA163940.lean, and prepared paper/oeis_a163940.tex."
+
+fidelity:
+  divergences: >-
+    None. colDenom and IsMeijerTriangle formalize verbatim the defining
+    right-hand column ordinary generating functions of OEIS A163940 in
+    PowerSeries Z for all p >= 1 (vanishing for k > n and certified against
+    rows 0 through 4 in T_initial_rows); rowPoly formalizes R_n(X) =
+    sum_{k=0}^n T(n, k) X^k in Polynomial Z; and oeis_a163940 establishes
+    existence of a triangle satisfying IsMeijerTriangle together with all three
+    parts of Peter Bala's July 23, 2013 conjecture (explicit Stirling formula
+    for 0 <= k <= n, binomial recurrence for R_n(X) for n >= 1, and z.im = 0
+    for every complex root z of R_n) for every triangle satisfying
+    IsMeijerTriangle.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all 38 exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity and term-by-term validation against live OEIS A163940 (all 66 tabulated terms), A040027 (all 25 tabulated terms), and A064384, independent numerical verification of all polynomial identities, negative roots, Archimedean integrals, and mod-p minimal periods, and programmatic declaration-level alignment check against paper/oeis_a163940.tex."
+
+alignment:
+  namespace: "OeisA163940"
+  statements:
+    - source: "Proposition 2.1 (paper/oeis_a163940.tex); satisfaction of Meijer's column OGF specification"
+      lean: "OeisA163940.isMeijerTriangle_T"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that T satisfies IsMeijerTriangle."
+    - source: "Proposition 2.1 (paper/oeis_a163940.tex); uniqueness of the Meijer triangle"
+      lean: "OeisA163940.eq_T_of_isMeijerTriangle"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that every triangle satisfying IsMeijerTriangle equals T."
+    - source: "Theorem 1.1 and Proposition 2.1 (paper/oeis_a163940.tex); unique existence of the Meijer triangle"
+      lean: "OeisA163940.existsUnique_isMeijerTriangle"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves unique existence of T : N -> N -> N satisfying IsMeijerTriangle."
+    - source: "Proposition 2.1 (paper/oeis_a163940.tex); nonnegative Stirling convolution formula"
+      lean: "OeisA163940.T_conv_stirlingSecond"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves T(n, k) = sum_{r=0}^k (n - k)^r S(n - r, n - k) for 0 <= k <= n."
+    - source: "Proposition 2.1 (paper/oeis_a163940.tex); boundary values and strict interior positivity"
+      lean: "OeisA163940.T_boundary_and_pos"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves T(n, 0) = 1, T(n, n) = 0 and T(n, n - 1) = n for n >= 1, and T(n, k) >= 1 for 0 <= k < n."
+    - source: "Table 1 (paper/oeis_a163940.tex); certified initial rows of OEIS A163940 and OEIS A040027"
+      lean: "OeisA163940.T_initial_rows"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Certifies the exact initial rows of T and initial Gould numbers."
+    - source: "Theorem 1.1(a) and Proposition 2.2 (paper/oeis_a163940.tex); refined singleton-last-block partition count"
+      lean: "OeisA163940.card_singletonLastBlock_partitions"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that T(n, k) counts singleton-last-block partitions of Fin (n + 1) into n - k + 1 parts for 0 <= k <= n."
+    - source: "Theorem 1.1(a) and Proposition 2.2 (paper/oeis_a163940.tex); total singleton-last-block partition count"
+      lean: "OeisA163940.card_all_singletonLastBlock_partitions"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that gould n counts all singleton-last-block partitions of Fin (n + 1)."
+    - source: "Theorem 1.1(b) and Proposition 2.3 (paper/oeis_a163940.tex); Peter Bala's first conjecture"
+      lean: "OeisA163940.bala_explicit_stirling"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves T(n, k) = S(n, n - k) + (n - k) sum_{j=0}^{k-1} (-1)^j S(n, n + 1 + j - k) j! for 0 <= k <= n."
+    - source: "Theorem 1.1(b) and Proposition 2.3 (paper/oeis_a163940.tex); shifted alternating-factorial Stirling sum"
+      lean: "OeisA163940.T_eq_shifted_stirling_sum"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves T(n, k) = sum_{j=0}^k (-1)^j j! S(n + 1, n + 1 + j - k) for 0 <= k <= n."
+    - source: "Theorem 1.1(c) and Proposition 2.4 (paper/oeis_a163940.tex); reversed row-polynomial differential recurrence"
+      lean: "OeisA163940.revRowPoly_diff_recurrence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves Q_{n+1}(Y) = Y Q_n'(Y) + B_{n+1}(Y) in Polynomial Z for all n >= 0."
+    - source: "Theorem 1.1(c) and Proposition 2.4 (paper/oeis_a163940.tex); Meijer row-polynomial differential recurrence"
+      lean: "OeisA163940.rowPoly_meijer_diff_recurrence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves R_{n+1}(X) = n X R_n(X) - X^2 R_n'(X) + B*_{n+1}(X) in Polynomial Z for all n >= 0."
+    - source: "Theorem 1.1(d) and Proposition 2.5 (paper/oeis_a163940.tex); Peter Bala's second conjecture"
+      lean: "OeisA163940.bala_rowPoly_recurrence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves R_n(X) = n X^(n - 1) + sum_{k=1}^{n-1} C(n, k + 1) X^(n - k - 1) R_k(X) for all n >= 1."
+    - source: "Theorem 1.1(d) and Proposition 2.5 (paper/oeis_a163940.tex); Gould binomial recurrence (after Gould and Quaintance, 2007)"
+      lean: "OeisA163940.gould_binomial_recurrence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves gould n = sum_{k=0}^{n-1} C(n, k + 1) gould k for all n >= 1."
+    - source: "Proposition 2.6 (paper/oeis_a163940.tex); inverse alternating binomial recurrence (after Dragovich and Misic, 2014)"
+      lean: "OeisA163940.dragovich_misic_inverse_recurrence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves sum_{j=1}^{n+1} (-1)^j C(n + 1, j) X^(n + 1 - j) R_j(X) = (-1)^(n + 1) R_n(X) for all n >= 1."
+    - source: "Theorem 1.2(a) (paper/oeis_a163940.tex); separable nonpositive real-rootedness of the Pascal pencil"
+      lean: "OeisA163940.pascalPencil_real_rooted"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that pascalPencil s N r splits over R, is separable, and has all zeros in (-inf, 0] (and in (-inf, 0) at r = N) for s >= 0, N >= 1, and r <= N."
+    - source: "Theorem 1.2(b) (paper/oeis_a163940.tex); ordered strictly negative zeros of R_n"
+      lean: "OeisA163940.rowPoly_ordered_neg_roots"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Establishes the n - 1 strictly increasing negative real zeros of rowPoly n for every n >= 1."
+    - source: "Theorem 1.2(b) (paper/oeis_a163940.tex); Peter Bala's third conjecture"
+      lean: "OeisA163940.bala_rowPoly_only_real_zeros"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that every complex zero z of rowPoly n satisfies z.im = 0 for all n >= 0."
+    - source: "Theorem 1.2(b) (paper/oeis_a163940.tex); splitting, separability, and degree of R_n"
+      lean: "OeisA163940.rowPoly_splits_and_simple_neg_roots"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that rowPoly n over R splits, is separable, has degree n - 1, and has only strictly negative roots for all n >= 1."
+    - source: "Theorem 1.2(c) (paper/oeis_a163940.tex); strict consecutive interlacing of row polynomials"
+      lean: "OeisA163940.rowPoly_consecutive_strict_interlacing"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves r_{n+1, i} < r_{n, i} < r_{n+1, i+1} < 0 for every n >= 2 and 0 <= i < n - 1."
+    - source: "Theorem 1.3(a) (paper/oeis_a163940.tex); ordered negative zeros of reciprocal Touchard polynomials"
+      lean: "OeisA163940.recipStirlingPoly_ordered_neg_roots"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Establishes the n - 1 strictly increasing negative real zeros of recipStirlingPoly n for every n >= 1."
+    - source: "Theorem 1.3(a) (paper/oeis_a163940.tex); two-sided Touchard-Bell interlacing sandwich"
+      lean: "OeisA163940.rowPoly_touchard_two_sided_sandwich"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves b*_{n+1, i} < b*_{n, i} < r_{n, i} < b*_{n+1, i+1} < 0 for all n >= 2 and 0 <= i < n - 1."
+    - source: "Theorem 1.3(b) (paper/oeis_a163940.tex); strict Newton ultra-log-concavity"
+      lean: "OeisA163940.T_newton_ultra_log_concave"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves T(n, k - 1) T(n, k + 1) C(n - 1, k)^2 < T(n, k)^2 C(n - 1, k - 1) C(n - 1, k + 1) for 1 <= k and k + 1 < n."
+    - source: "Theorem 1.3(b) (paper/oeis_a163940.tex); strict log-concavity and unimodality"
+      lean: "OeisA163940.T_strict_log_concave_and_unimodal"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves T(n, k - 1) T(n, k + 1) < T(n, k)^2 for 1 <= k < n - 1 and row unimodality for every n >= 1."
+    - source: "Theorem 1.4(a) (paper/oeis_a163940.tex); Laguerre-Cauchy integral representation of Q_n"
+      lean: "OeisA163940.revRowPoly_laguerre_cauchy_integral"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves Q_n(y) = int_0^inf e^(-t) (B_{n+1}(y) - B_{n+1}(-t)) / (y + t) dt for all n >= 0 and y in R."
+    - source: "Theorem 1.4(b) (paper/oeis_a163940.tex); Meijer Borel-Euler-Gompertz integral identity"
+      lean: "OeisA163940.meijer_borel_euler_gompertz_identity"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves x R_n(x) - B*_{n+1}(x) F(x) = -x^(n + 2) int_0^inf e^(-t) B_{n+1}(-t) / (1 + x t) dt for all n >= 0 and x > 0."
+    - source: "Theorem 1.4(b) (paper/oeis_a163940.tex); iterated Euler differential operator identity"
+      lean: "OeisA163940.meijer_theta_iter_eulerGompertzFn"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves (x d/dx)^(n + 1) F(x) = (-1)^n (x R_n(x) - B*_{n+1}(x) F(x)) / x^(n + 1) for all n >= 0 and x > 0."
+    - source: "Theorem 1.4(c) (paper/oeis_a163940.tex); Gould-Bell-Gompertz integral identity"
+      lean: "OeisA163940.gould_gompertz_bell_identity"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves gould n - bell (n + 1) * delta = -int_0^inf e^(-t) B_{n+1}(-t) / (1 + t) dt for all n >= 0."
+    - source: "Theorem 1.5(a) (paper/oeis_a163940.tex); mod-p Euler-Gompertz polynomial identity"
+      lean: "OeisA163940.rowPoly_mod_prime_gompertz"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves R_n(X) == G_p(X) B*_{n+1}(X) - sum_{m=1}^{p-1} (-1)^(p - m) m^n (p - m)! X^(n + p - m) (mod p) for all primes p and n >= 0."
+    - source: "Theorem 1.5(b) (paper/oeis_a163940.tex); inhomogeneous polynomial Touchard congruence for Q_n"
+      lean: "OeisA163940.revRowPoly_touchard_congruence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves Q_{n+p}(Y) == Q_{n+1}(Y) + Y^p Q_n(Y) + sum_{m=1}^{p-1} (-1)^(p - m) m^n (p - m)! Y^m (mod p) for all primes p and n >= 0."
+    - source: "Theorem 1.5(b) (paper/oeis_a163940.tex); prime-row alternating factorial residue law"
+      lean: "OeisA163940.T_prime_row_congruence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves T(p, 0) = 1, T(p, p) = 0, p | T(p, p - 1), and T(p, k) == (-1)^k k! (mod p) for all primes p and 1 <= k <= p - 2."
+    - source: "Theorem 1.5(b) (paper/oeis_a163940.tex); homogeneous order-(2p - 1) double Touchard congruence"
+      lean: "OeisA163940.revRowPoly_double_touchard_congruence"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves Q_{n+2p-1}(Y) - 2 Q_{n+p}(Y) - Y^p Q_{n+p-1}(Y) + Q_{n+1}(Y) + Y^p Q_n(Y) == 0 (mod p) for all primes p and n >= 0."
+    - source: "Theorem 1.5(c) (paper/oeis_a163940.tex); Gould mod-p Bell-tail decomposition"
+      lean: "OeisA163940.gould_mod_prime_decomposition"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves gould n == delta_p * bell (n + 1) - gouldTail p n (mod p) for all primes p and n >= 0."
+    - source: "Theorem 1.5(c) (paper/oeis_a163940.tex); exact minimal-period collapse dichotomy for (g_n mod p)"
+      lean: "OeisA163940.gould_min_period_dichotomy"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that the minimal mod-p period of gould equals p - 1 if p | delta_p and equals (p - 1) L_B(p) with L_B(p) | (p^p - 1)/(p - 1) and gcd(p - 1, L_B(p)) = 1 otherwise."
+    - source: "Theorem 1.5(d) (paper/oeis_a163940.tex); universal pure (p^p - 1)-periodicity of the Gould numbers"
+      lean: "OeisA163940.gould_pure_period_prime_self_pow"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves gould (n + p^p - 1) == gould n (mod p) for every prime p and all n >= 0."
+    - source: "Theorem 1.5(d) (paper/oeis_a163940.tex); non-Bell-periodicity of the Gould numbers for odd primes"
+      lean: "OeisA163940.gould_not_bell_periodic_of_odd_prime"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves that (p^p - 1)/(p - 1) is not a mod-p period of gould for any odd prime p."
+    - source: "Theorem 1.5(d) and Table 3 (paper/oeis_a163940.tex); exact minimal periods at p = 2, 3, 5, 13, 37"
+      lean: "OeisA163940.gould_period_collapse_examples"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves IsMinModPeriod gould p L for (p, L) in {(2, 1), (3, 26), (5, 4), (13, 12), (37, 36)}."
+    - source: "Theorems 1.1 and 1.2(b) (paper/oeis_a163940.tex); complete resolution of Peter Bala's three-part conjecture on OEIS A163940"
+      lean: "OeisA163940.oeis_a163940"
+      module: "OeisA163940"
+      status: "proved"
+      note: "Proves existence of a Meijer triangle and all three conjectures of Peter Bala (July 23, 2013) for every triangle satisfying Meijer's column OGF specification."
